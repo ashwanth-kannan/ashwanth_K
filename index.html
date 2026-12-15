@@ -1,1231 +1,583 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ashwanth Kannan — Robotics &amp; AI Engineer</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashwanth Kannan | Robotics and AI</title>
+<meta name="description" content="Portfolio of Ashwanth Kannan, a robotics and AI engineer working on perception and learning-based control for assistive robots.">
+<meta property="og:title" content="Ashwanth Kannan | Robotics and AI">
+<meta property="og:description" content="Robotics and AI projects, experience and education of Ashwanth Kannan.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307121c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' text-anchor='middle' fill='%2338e1ff'%3EAK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>
-/* set theme before first paint to avoid a flash of the wrong palette */
-(function(){
-  try{
-    var saved = localStorage.getItem('ak-theme');
-    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', theme);
-  }catch(e){
-    document.documentElement.setAttribute('data-theme','dark');
-  }
-})();
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* ===== light palette — warm parchment + olive (default) ===== */
 :root{
-  --bg:#F7F4ED;
-  --panel:#FFFDF8;
-  --panel-2:#EEE8DC;
-  --ink-900:#2A2118;
-  --ink-700:#584A3B;
-  --ink-500:#8A7B69;
-  --line:#E3DBCC;
-  --line-strong:#C6BAA6;
-  --chrome:#6B5C49;
-  --chrome-dim:#9B8D79;
-  --ice:#5C6B33;
-  --ice-dim:#7C8B4C;
-  --red:#A8492A;
-  --ok:#5C7A3A;
-  --grid-line:rgba(88,74,59,0.055);
-  --nav-bg:rgba(247,244,237,0.9);
-  --scrim:rgba(255,253,248,0.75);
-  --card-shadow:0 14px 28px rgba(42,33,24,0.13),0 0 20px rgba(92,107,51,0.09);
+  --bg:#060d14;--bg2:#0a1620;--panel:rgba(14,30,42,.72);--line:rgba(56,225,255,.16);--line2:rgba(56,225,255,.32);
+  --ink:#e8f3f8;--muted:#93a9b6;--cyan:#38e1ff;--orange:#ff8a3d;--green:#4be39a;
+  --head:"Exo 2",system-ui,sans-serif;--body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
 }
-/* ===== dark palette — espresso + olive ===== */
-:root[data-theme="dark"]{
-  --bg:#14100B;
-  --panel:#1E1813;
-  --panel-2:#2A2219;
-  --ink-900:#F2EADC;
-  --ink-700:#C9BCA7;
-  --ink-500:#8C7E6B;
-  --line:#2C241B;
-  --line-strong:#4A3D2F;
-  --chrome:#D8CBB6;
-  --chrome-dim:#8E8070;
-  --ice:#A6B463;
-  --ice-dim:#7E8C46;
-  --red:#B85A34;
-  --ok:#8CA351;
-  --grid-line:rgba(242,234,220,0.035);
-  --nav-bg:rgba(20,16,11,0.9);
-  --scrim:rgba(20,16,11,0.78);
-  --card-shadow:0 14px 28px rgba(0,0,0,0.55),0 0 20px rgba(166,180,99,0.13);
-}
-html{color-scheme:light;}
-html[data-theme="dark"]{color-scheme:dark;}
-body,nav,.about-card,.tcard,.skill-cell,.pcard,.contact-right,.field input,.field textarea,.section,#intro{
-  transition:background-color .35s ease, color .35s ease, border-color .35s ease;
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%);opacity:.45}
+body::after{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(circle at 80% 10%,rgba(56,225,255,.12),transparent 45%),radial-gradient(circle at 10% 90%,rgba(255,138,61,.08),transparent 40%)}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,13,20,.7);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font:700 19px var(--head);color:var(--ink);letter-spacing:.5px;display:flex;align-items:center;gap:10px}
+.brand i{width:30px;height:30px;border:1.5px solid var(--cyan);border-radius:8px;display:grid;place-items:center;font:600 12px var(--mono);font-style:normal;color:var(--cyan);box-shadow:0 0 14px rgba(56,225,255,.35)}
+nav a{color:var(--muted);margin-left:22px;font:500 14px var(--mono)}
+nav a:hover{color:var(--cyan);text-decoration:none}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:grid;align-items:center;padding-top:62px;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,13,20,.94) 0%,rgba(6,13,20,.86) 32%,rgba(6,13,20,.45) 55%,rgba(6,13,20,0) 72%),linear-gradient(0deg,var(--bg) 0%,rgba(6,13,20,0) 22%)}
+.hero .wrap{position:relative;z-index:2;width:100%;pointer-events:none}
+.hero-text{max-width:560px;pointer-events:auto}
+@keyframes pulse{50%{opacity:.35}}
+h1{font:800 clamp(42px,7vw,76px)/1.02 var(--head);margin:0 0 14px;letter-spacing:-.5px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+h1 span{background:linear-gradient(90deg,var(--cyan),#8af0ff 40%,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.9))}
+.role{font:500 16px var(--mono);color:var(--cyan);margin:0 0 18px;min-height:1.6em}
+.role .cursor{display:inline-block;width:9px;height:1.1em;background:var(--cyan);vertical-align:-3px;margin-left:3px;animation:pulse 1s steps(1) infinite}
+.lead{font-size:18px;color:#d3e2ea;margin:0 0 30px;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.role{text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font:600 15px var(--head);letter-spacing:.3px;border:1px solid var(--line2);color:var(--ink);background:rgba(14,30,42,.6);transition:.2s}
+.btn:hover{text-decoration:none;border-color:var(--cyan);box-shadow:0 0 20px rgba(56,225,255,.25);transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(135deg,#1bc8ea,#38e1ff);border-color:transparent;color:#03141c}
+.hud{position:absolute;right:24px;bottom:28px;z-index:2;font:12px/1.8 var(--mono);color:var(--muted);text-align:right;pointer-events:none}
+.hud b{color:var(--cyan);font-weight:500}
+.scrollcue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;font:12px var(--mono);color:var(--muted);letter-spacing:2px}
+
+/* sections */
+section.block{padding:96px 0;position:relative}
+.label{font:500 13px var(--mono);color:var(--orange);margin:0 0 10px}
+h2{font:700 clamp(30px,4vw,42px)/1.1 var(--head);margin:0 0 34px}
+h3{font:600 20px/1.3 var(--head);margin:0 0 4px;letter-spacing:.2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(6px)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:34px;align-items:start}
+.about p{margin:0 0 16px;color:#c7d7e0;font-size:17px}
+.specs{padding:22px}
+.specs h3{font-size:15px;color:var(--cyan);font-family:var(--mono);font-weight:500;margin-bottom:12px}
+.spec{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.spec:last-child{border:0}
+.spec span{color:var(--muted)}
+.spec strong{text-align:right;font-weight:600}
+
+.timeline{position:relative;margin:0;padding:0 0 0 30px;list-style:none}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--cyan),var(--orange))}
+.timeline li{position:relative;padding:22px 24px;margin-bottom:18px}
+.timeline li::before{content:"";position:absolute;left:-29px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 12px rgba(56,225,255,.6)}
+.when{font:500 13px var(--mono);color:var(--orange);margin-bottom:6px}
+.where{color:var(--cyan);font-size:15px;margin:0 0 10px}
+.timeline p{margin:0;color:#c7d7e0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px;perspective:1200px}
+.card{padding:24px;display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s,box-shadow .25s;transform-style:preserve-3d;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(56,225,255,.12),transparent 40%);opacity:0;transition:opacity .3s}
+.card:hover{border-color:var(--line2);box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 24px rgba(56,225,255,.12)}
+.card:hover::after{opacity:1}
+.card .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px;margin:0 0 16px;flex:1}
+.badge{font:500 11px var(--mono);padding:4px 9px;border-radius:6px;white-space:nowrap;border:1px solid var(--line2);color:var(--cyan)}
+.badge.done{color:var(--green);border-color:rgba(75,227,154,.4)}
+.badge.wip{color:var(--orange);border-color:rgba(255,138,61,.45)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tags span{font:12px var(--mono);color:#b7cbd6;background:rgba(56,225,255,.07);border-radius:5px;padding:3px 8px}
+.card .repo{font:600 14px var(--head);letter-spacing:.3px}
+.card .meta{font:12px var(--mono);color:var(--muted);margin:0}
+.earlier{margin-top:34px;padding:8px 24px}
+.earlier div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.earlier div:last-child{border:0}
+.earlier .yr{font:13px var(--mono);color:var(--orange)}
+.earlier p{margin:0;color:var(--muted)}
+.earlier strong{color:var(--ink)}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.skills .panel{padding:22px}
+.skills h3{font-size:17px;color:var(--cyan);margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:#c7d7e0}
+
+.beyond p{max-width:780px;color:#c7d7e0;font-size:17px;margin:0}
+.contact{text-align:center;padding:56px 24px}
+.contact p{color:var(--muted);margin:0 auto 26px;max-width:560px;font-size:17px}
+.contact .btns{justify-content:center}
+footer{padding:30px 0 44px;color:var(--muted);font:13px var(--mono);text-align:center;border-top:1px solid var(--line)}
+
+@media (max-width:860px){
+  nav{display:none}
+  .about,.two{grid-template-columns:1fr}
+  #scene{opacity:.45}
+  .hero::before{background:rgba(6,13,20,.6)}
+  .hud{display:none}
+  .earlier div{grid-template-columns:1fr;gap:2px}
+  section.block{padding:70px 0}
 }
 @media (prefers-reduced-motion:reduce){
-  body,nav,.about-card,.tcard,.skill-cell,.pcard,.contact-right,.field input,.field textarea,.section,#intro{transition:none;}
-}
-*{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{
-  background:var(--bg);
-  color:var(--ink-900);
-  font-family:'Inter',sans-serif;
-  font-weight:500;
-  line-height:1.6;
-  overflow-x:hidden;
-  cursor:none;
-}
-@media (pointer:coarse){ body{cursor:auto;} }
-::selection{background:var(--ice);color:var(--bg);}
-
-.blueprint-bg{
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size:34px 34px;
-}
-.wrap{max-width:1180px;margin:0 auto;padding:0 32px;position:relative;z-index:2;}
-
-/* ===== custom cursor — rotating gear ===== */
-#cursor-dot,#cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;}
-#cursor-dot{width:6px;height:6px;background:var(--ice);border-radius:50%;}
-#cursor-ring{width:42px;height:42px;color:var(--chrome);opacity:.7;transition:color .25s ease, opacity .25s ease, width .25s ease, height .25s ease;}
-#cursor-ring svg{width:100%;height:100%;display:block;animation:gearspin 7s linear infinite;}
-#cursor-ring svg *{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;}
-#cursor-ring.hover{width:60px;height:60px;color:var(--ice);opacity:1;}
-#cursor-ring.hover svg{animation-duration:2.2s;}
-@keyframes gearspin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
-@media (pointer:coarse){ #cursor-dot,#cursor-ring{display:none;} }
-@media (prefers-reduced-motion:reduce){ #cursor-ring svg{animation:none;} }
-
-/* ===== scroll progress ===== */
-#railgauge{position:fixed;right:18px;top:50%;transform:translateY(-50%);width:24px;height:220px;border:1px solid var(--line-strong);background:var(--scrim);backdrop-filter:blur(4px);z-index:45;display:flex;flex-direction:column-reverse;overflow:hidden;}
-#railgauge-fill{width:100%;background:linear-gradient(180deg,var(--red),var(--ice));height:0%;transition:height .1s linear;}
-#railgauge-label{position:fixed;right:48px;top:50%;transform:translateY(-50%);font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-500);letter-spacing:.1em;z-index:45;writing-mode:vertical-rl;}
-@media (max-width:820px){ #railgauge,#railgauge-label{display:none;} }
-
-.crop{position:fixed;width:16px;height:16px;border:1.2px solid var(--line-strong);z-index:40;pointer-events:none;}
-.crop.tl{top:14px;left:14px;border-right:none;border-bottom:none;}
-.crop.tr{top:14px;right:14px;border-left:none;border-bottom:none;}
-.crop.bl{bottom:14px;left:14px;border-right:none;border-top:none;}
-.crop.br{bottom:14px;right:14px;border-left:none;border-top:none;}
-
-/* ===== nav ===== */
-nav{position:fixed;top:0;left:0;right:0;z-index:41;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-strong);}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
-.brand{font-family:'Inter',sans-serif;font-size:14.5px;font-weight:600;letter-spacing:.01em;color:var(--chrome);display:flex;align-items:center;gap:8px;}
-.brand-text{opacity:0;transform:translateY(-6px);transition:opacity .4s ease, transform .4s ease;}
-.brand-text.show{opacity:1;transform:translateY(0);}
-.navlinks{display:flex;gap:26px;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.01em;}
-.navlinks a{color:var(--ink-700);text-decoration:none;transition:color .2s;}
-.navlinks a:hover,.navlinks a.active{color:var(--ice);}
-.navtoggle{display:none;background:none;border:1px solid var(--line-strong);color:var(--ink-900);width:36px;height:36px;font-family:'IBM Plex Mono',monospace;cursor:none;}
-.navright{display:flex;align-items:center;gap:14px;}
-.langselect{background:transparent;border:1px solid var(--line-strong);color:var(--ink-700);font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;padding:8px 8px;height:36px;cursor:none;outline:none;transition:color .2s, border-color .2s;}
-.langselect:hover,.langselect:focus{color:var(--ice);border-color:var(--ice);}
-.langselect option{background:var(--panel);color:var(--ink-900);}
-@media (pointer:coarse){ .langselect{cursor:pointer;} }
-/* scripts that need a non-Latin face */
-html[lang="ta"] body{font-family:'Noto Sans Tamil','Inter',sans-serif;}
-html[lang="ja"] body{font-family:'Noto Sans JP','Inter',sans-serif;}
-html[lang="ta"] .name-badge,html[lang="ja"] .name-badge,
-html[lang="ta"] .sec-title,html[lang="ja"] .sec-title,
-html[lang="ta"] .catchline,html[lang="ja"] .catchline,
-html[lang="ta"] .contact-title,html[lang="ja"] .contact-title,
-html[lang="ta"] .ttitle,html[lang="ja"] .ttitle,
-html[lang="ta"] .pname,html[lang="ja"] .pname,
-html[lang="ta"] .form-title,html[lang="ja"] .form-title{font-family:inherit;font-weight:700;}
-html[lang="ta"] .catchline,html[lang="ja"] .catchline{font-style:normal;}
-.themetoggle{background:none;border:1px solid var(--line-strong);color:var(--ink-700);width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:none;transition:color .2s, border-color .2s;flex-shrink:0;}
-.themetoggle:hover{color:var(--ice);border-color:var(--ice);}
-.themetoggle svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.themetoggle .i-moon{display:none;}
-:root[data-theme="dark"] .themetoggle .i-moon{display:block;}
-:root[data-theme="dark"] .themetoggle .i-sun{display:none;}
-@media (pointer:coarse){ .themetoggle,.navtoggle{cursor:pointer;} }
-
-/* ===== startup cluster ===== */
-#intro{position:fixed;inset:0;z-index:9998;background:radial-gradient(circle at 50% 40%,var(--intro-1),var(--intro-2) 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .8s ease;cursor:pointer;padding:20px;}
-:root{--intro-1:#EFE9DC;--intro-2:#D6CCB8;}
-:root[data-theme="dark"]{--intro-1:#1C1710;--intro-2:#0D0A07;}
-#intro.fade-out{opacity:0;}
-.cluster{display:flex;align-items:center;justify-content:center;}
-.gauge-wrap{position:relative;display:flex;flex-direction:column;align-items:center;}
-/* brushed-silver dial faces, as on the reference cluster */
-.gauge-face{border-radius:50%;background:radial-gradient(circle at 35% 28%,#FCF8EF,#DCD2BE 68%,#B3A68C 100%);position:relative;box-shadow:0 10px 30px rgba(20,16,11,0.4);}
-.gauge-face::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 200deg,#F0E2BC,#8A7038 20%,#EFDFB4 45%,#6E5628 65%,#F0E2BC 85%,#8A7038);z-index:-1;}
-.gauge-face.left{width:130px;height:130px;margin-right:-14px;z-index:1;opacity:.9;}
-.gauge-face.main{width:260px;height:260px;z-index:2;}
-.gauge-face.right{width:150px;height:150px;margin-left:-14px;z-index:1;opacity:.95;}
-.gauge-svg{width:100%;height:100%;overflow:visible;}
-.g-tick{stroke:#3A3026;stroke-width:2;}
-.g-tick.redline{stroke:var(--red);}
-.needle{stroke:#9A3D1C;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 1px 2px rgba(42,33,24,0.45));}
-.hub{fill:#3A3026;}
-.gauge-readout{position:absolute;bottom:26%;left:50%;transform:translateX(-50%);text-align:center;font-family:'IBM Plex Mono',monospace;background:transparent;}
-.gauge-readout .num{font-weight:700;color:#000;font-size:30px;letter-spacing:.02em;}
-.gauge-readout .unit{display:block;font-size:9px;color:#4A3E30;letter-spacing:.12em;margin-top:-2px;}
-.gauge-face.left .gauge-readout .num,.gauge-face.right .gauge-readout .num{font-size:18px;}
-.gauge-caption{margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:var(--ice);text-transform:uppercase;}
-.intro-name{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(22px,3.4vw,32px);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-900);}
-@media (max-width:700px){
-  .gauge-face.left,.gauge-face.right{display:none;}
-  .gauge-face.main{width:220px;height:220px;}
-}
-
-/* ===== hero ===== */
-header.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:90px 0 60px;overflow:hidden;}
-
-
-h1.name-badge{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(60px,11vw,142px);line-height:0.98;letter-spacing:.005em;max-width:900px;color:var(--ink-900);
-  opacity:0;transform:translateY(22px);transition:opacity .8s ease .1s, transform .8s ease .1s;}
-h1.name-badge.in{opacity:1;transform:translateY(0);}
-
-.catchline{margin-top:14px;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:clamp(26px,3.7vw,42px);color:var(--ice);
-  opacity:0;transform:translateY(16px);transition:opacity .8s ease .3s, transform .8s ease .3s;}
-.catchline.in{opacity:1;transform:translateY(0);}
-
-.role-tag{margin-top:32px;display:inline-block;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-900);padding:10px 20px;border:1px solid var(--line-strong);
-  opacity:0;transform:translateY(14px);transition:opacity .7s ease .45s, transform .7s ease .45s;}
-.role-tag.in{opacity:1;transform:translateY(0);}
-
-.hero-sub{margin-top:28px;max-width:640px;font-size:19.5px;color:var(--ink-700);
-  opacity:0;transform:translateY(14px);transition:opacity .7s ease .55s, transform .7s ease .55s;}
-.hero-sub.in{opacity:1;transform:translateY(0);}
-
-
-.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-500);letter-spacing:.1em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;}
-.scroll-cue .bar{width:1px;height:26px;background:var(--line-strong);position:relative;overflow:hidden;}
-.scroll-cue .bar::after{content:"";position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--ice);animation:scrolldrop 1.8s infinite;}
-@keyframes scrolldrop{0%{top:-100%;}100%{top:100%;}}
-
-/* ===== sections ===== */
-.section{padding:96px 0;border-bottom:1px solid var(--line);perspective:1200px;}
-.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:48px;}
-.sec-num{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--ice);font-size:13px;}
-.sec-title{font-family:'Playfair Display',serif;font-weight:700;font-size:29px;color:var(--ink-900);}
-.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--line-strong),transparent);}
-
-.reveal{opacity:0;}
-
-/* ===== About ===== */
-.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;}
-.about-text p{font-size:16px;color:var(--ink-700);margin-bottom:15px;max-width:560px;}
-.about-text strong{color:var(--ink-900);font-weight:700;}
-.about-card{border:1px solid var(--line-strong);padding:26px;background:var(--panel);}
-.about-card .row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;gap:12px;}
-.about-card .row:last-child{border-bottom:none;}
-.about-card .row span:first-child{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--ink-500);font-size:11.5px;text-transform:uppercase;flex-shrink:0;}
-.about-card .row span:last-child{color:var(--ink-900);text-align:right;font-weight:600;}
-
-/* ===== Timelines ===== */
-.tline{position:relative;padding-left:34px;}
-.tline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--ice),var(--red));}
-.titem{position:relative;padding-bottom:36px;}
-.titem:last-child{padding-bottom:0;}
-.titem::before{content:"";position:absolute;left:-35px;top:4px;width:11px;height:11px;border:2px solid var(--ice);background:var(--bg);border-radius:50%;}
-.titem .tperiod{display:flex;align-items:center;gap:7px;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:11.5px;color:var(--chrome);letter-spacing:.05em;margin-bottom:5px;}
-.titem .tperiod::before{content:"";width:12px;height:12px;flex-shrink:0;background:var(--ice);
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3C/svg%3E");
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3C/svg%3E");
-  -webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;}
-.titem .torg{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:11.5px;color:var(--ink-500);margin-bottom:9px;}
-.titem .tcard{border:1px solid var(--line-strong);background:var(--panel);padding:18px 22px;transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;transform-style:preserve-3d;}
-.titem .tcard:hover{transform:perspective(700px) rotateX(3deg) rotateY(-3deg) translateY(-4px);border-color:var(--ice);box-shadow:var(--card-shadow);}
-.titem .ttitle{font-family:'Playfair Display',serif;font-weight:700;font-size:17.5px;color:var(--ink-900);margin-bottom:7px;}
-.titem .tdesc{font-size:14px;color:var(--ink-700);}
-.tgroup-label{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11.5px;color:var(--ice);letter-spacing:.1em;text-transform:uppercase;margin:28px 0 18px;}
-.tgroup-label:first-child{margin-top:0;}
-
-/* ===== Skills ===== */
-.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-strong);border:1px solid var(--line-strong);}
-.skill-cell{background:var(--panel);padding:24px 26px;transition:background .3s, transform .3s;}
-.skill-cell:hover{background:var(--panel-2);transform:translateY(-3px) translateZ(0);}
-.skill-cell .stitle{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11.5px;color:var(--ice);letter-spacing:.06em;text-transform:uppercase;margin-bottom:11px;}
-.skill-cell .sitems{font-size:14.5px;color:var(--ink-700);line-height:1.8;}
-@media (max-width:820px){ .skills-grid{grid-template-columns:1fr;} }
-@media (min-width:821px) and (max-width:1050px){ .skills-grid{grid-template-columns:repeat(2,1fr);} }
-
-/* ===== Projects ===== */
-.projects-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line-strong);border:1px solid var(--line-strong);}
-.pcard{background:var(--panel);padding:24px 28px;display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:start;transition:transform .3s, background .3s;transform-style:preserve-3d;}
-.pcard:hover{background:var(--panel-2);}
-.pcard .pid{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:11.5px;color:var(--ink-500);}
-.pcard .pid .org{color:var(--ink-500);display:block;margin-top:4px;font-size:11.5px;opacity:.85;}
-.pcard .pname{font-family:'Playfair Display',serif;font-weight:700;font-size:18px;color:var(--ink-900);margin-bottom:7px;}
-.pcard .pdesc{font-size:14px;color:var(--ink-700);line-height:1.6;}
-
-/* ===== Contact ===== */
-footer#hello{padding:96px 0 56px;}
-.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
-.contact-title{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(38px,5.4vw,60px);color:var(--ink-900);}
-.contact-lines{margin-top:14px;}
-.contact-lines p{font-size:18px;color:var(--ink-700);line-height:1.75;}
-.contact-items{margin-top:40px;display:flex;flex-direction:column;gap:24px;}
-.citem{display:block;text-decoration:none;}
-.citem .ck{display:block;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:11px;color:var(--ink-500);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
-.citem .cv{display:inline-block;font-size:19px;color:var(--ink-900);font-weight:600;transition:color .2s;position:relative;}
-a.citem:hover .cv{color:var(--ice);}
-a.citem .cv::after{content:"";position:absolute;left:0;bottom:-3px;width:0;height:1.5px;background:var(--ice);transition:width .3s ease;}
-a.citem:hover .cv::after{width:100%;}
-.contact-socials{margin-top:36px;display:flex;gap:22px;}
-.contact-socials a{font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-700);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:3px;transition:color .2s, border-color .2s;}
-.contact-socials a:hover{color:var(--ice);border-color:var(--ice);}
-
-.contact-right{border:1px solid var(--line-strong);background:var(--panel);padding:32px;}
-.form-title{font-family:'Playfair Display',serif;font-weight:700;font-size:24px;color:var(--ink-900);margin-bottom:24px;}
-.field{display:block;margin-bottom:20px;}
-.flabel{display:block;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:11px;color:var(--ink-500);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;}
-.field input,.field textarea{width:100%;background:var(--bg);border:1px solid var(--line-strong);color:var(--ink-900);font-family:'Inter',sans-serif;font-size:15px;padding:12px 14px;outline:none;transition:border-color .2s, box-shadow .2s;resize:vertical;}
-.field input::placeholder,.field textarea::placeholder{color:var(--ink-500);opacity:.7;}
-.field input:focus,.field textarea:focus{border-color:var(--ice);box-shadow:0 0 0 3px rgba(92,107,51,0.15);}
-:root[data-theme="dark"] .field input:focus,:root[data-theme="dark"] .field textarea:focus{box-shadow:0 0 0 3px rgba(166,180,99,0.18);}
-.submit-btn{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--bg);background:var(--ice);border:none;padding:14px 26px;cursor:none;transition:opacity .2s, transform .2s;}
-.submit-btn:hover{opacity:.88;transform:translateY(-2px);}
-.form-note{margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-500);min-height:16px;}
-.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
-.submit-btn[disabled]{opacity:.55;transform:none;}
-@media (pointer:coarse){ .submit-btn{cursor:pointer;} }
-@media (max-width:900px){ .contact-layout{grid-template-columns:1fr;gap:48px;} }
-
-
-@media (max-width:820px){
-  .about-grid{grid-template-columns:1fr;}
-  .pcard{grid-template-columns:1fr;gap:10px;}
-  .navlinks{display:none;}
-  .navtoggle{display:block;}
-  .navlinks.open{display:flex;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:16px 32px;gap:16px;}
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
 
-<div id="intro" aria-hidden="true">
-  <div class="cluster">
-    <div class="gauge-wrap">
-      <div class="gauge-face left">
-        <svg viewBox="0 0 200 200" class="gauge-svg" id="svg-left">
-          <line class="needle" id="needle-left" x1="100" y1="100" x2="100" y2="35" transform="rotate(-120 100 100)"/>
-          <circle class="hub" cx="100" cy="100" r="5"/>
-        </svg>
-        <div class="gauge-readout"><span class="num" id="val-left">0</span><small class="unit">SYS</small></div>
-      </div>
-    </div>
-    <div class="gauge-wrap">
-      <div class="gauge-face main">
-        <svg viewBox="0 0 200 200" class="gauge-svg" id="svg-main">
-          <line class="needle" id="needle-main" x1="100" y1="100" x2="100" y2="22" transform="rotate(-120 100 100)"/>
-          <circle class="hub" cx="100" cy="100" r="6"/>
-        </svg>
-        <div class="gauge-readout"><span class="num" id="val-main">000</span><small class="unit">KM/H</small></div>
-      </div>
-      <div class="gauge-caption" data-i18n="misc.topspeed">Top speed</div>
-    </div>
-    <div class="gauge-wrap">
-      <div class="gauge-face right">
-        <svg viewBox="0 0 200 200" class="gauge-svg" id="svg-right">
-          <line class="needle" id="needle-right" x1="100" y1="100" x2="100" y2="30" transform="rotate(-120 100 100)"/>
-          <circle class="hub" cx="100" cy="100" r="5"/>
-        </svg>
-        <div class="gauge-readout"><span class="num" id="val-right">0.0</span><small class="unit">RPM ×1000</small></div>
-      </div>
-      <div class="gauge-caption" data-i18n="misc.redline">Redline</div>
-    </div>
-  </div>
-  <div class="intro-name">Ashwanth Kannan</div>
-</div>
-
-<div id="cursor-dot"></div>
-<div id="cursor-ring" aria-hidden="true">
-  <svg viewBox="0 0 40 40">
-    <circle cx="20" cy="20" r="10.5"/>
-    <circle cx="20" cy="20" r="3.6"/>
-    <g>
-      <line x1="20" y1="9.5" x2="20" y2="4.6"/>
-      <line x1="27.4" y1="12.6" x2="30.9" y2="9.1"/>
-      <line x1="30.5" y1="20" x2="35.4" y2="20"/>
-      <line x1="27.4" y1="27.4" x2="30.9" y2="30.9"/>
-      <line x1="20" y1="30.5" x2="20" y2="35.4"/>
-      <line x1="12.6" y1="27.4" x2="9.1" y2="30.9"/>
-      <line x1="9.5" y1="20" x2="4.6" y2="20"/>
-      <line x1="12.6" y1="12.6" x2="9.1" y2="9.1"/>
-    </g>
-  </svg>
-</div>
-<div id="railgauge"><div id="railgauge-fill"></div></div>
-<div id="railgauge-label" data-i18n="misc.scrollcap">SCROLL</div>
-
-<div class="crop tl"></div>
-<div class="crop tr"></div>
-<div class="crop bl"></div>
-<div class="crop br"></div>
-
-<nav>
+<header>
   <div class="wrap">
-    <div class="brand"><span class="brand-text" id="brand-text">Ashwanth Kannan</span></div>
-    <div class="navlinks" id="navlinks">
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#education" data-i18n="nav.education">Education</a>
-      <a href="#experience" data-i18n="nav.experience">Experience</a>
-      <a href="#scouting" data-i18n="nav.scouting">Scouting</a>
-      <a href="#skills" data-i18n="nav.skills">Skills</a>
-      <a href="#projects" data-i18n="nav.projects">Projects</a>
-      <a href="#hello" data-i18n="nav.hello">Say hello</a>
-    </div>
-    <div class="navright">
-      <button class="themetoggle" id="themetoggle" aria-label="Toggle colour theme" title="Toggle light / dark">
-        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.2" y1="4.2" x2="6" y2="6"/><line x1="18" y1="18" x2="19.8" y2="19.8"/><line x1="4.2" y1="19.8" x2="6" y2="18"/><line x1="18" y1="6" x2="19.8" y2="4.2"/></svg>
-        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>
-      </button>
-      <select class="langselect" id="langselect" aria-label="Select language">
-        <option value="en">EN</option>
-        <option value="ta">தமிழ்</option>
-        <option value="ja">日本語</option>
-        <option value="de">DE</option>
-      </select>
-      <button class="navtoggle" id="navtoggle" aria-label="Toggle menu">≡</button>
-    </div>
+    <a class="brand" href="#top"><i>AK</i>Ashwanth Kannan</a>
+    <nav>
+      <a href="#about">about</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+    </nav>
   </div>
-</nav>
-
-<header class="hero blueprint-bg" id="about">
-  <div class="wrap hero-inner">
-    <h1 class="name-badge reveal-hero" id="hero-name">Ashwanth Kannan</h1>
-    <div class="catchline reveal-hero" id="hero-catch" data-i18n="hero.catch">From ignition to intelligence.</div>
-    <div class="role-tag reveal-hero" id="hero-role" data-i18n="hero.role">Robotics &amp; AI Engineer</div>
-    <p class="hero-sub reveal-hero" id="hero-sub" data-i18n="hero.sub">I'm a builder at heart — curious, hands-on, and drawn to problems that don't come with instructions. I like understanding how things work from the ground up, learning fast when they don't, and bringing a team along with me.</p>
-  </div>
-  <div class="scroll-cue"><span data-i18n="misc.scroll">Scroll</span><span class="bar"></span></div>
 </header>
 
-<div class="content-surface">
-
-  <section class="section blueprint-bg" id="about-detail">
+<main id="top">
+  <section class="hero">
+    <canvas id="scene" aria-hidden="true"></canvas>
     <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">01</span><span class="sec-title" data-i18n="sec.about">About</span><span class="sec-line"></span></div>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p data-i18n="about.p1">I work on <strong>autonomous navigation, computer vision, and embedded AI systems</strong> — from forest-exploring ground robots to PPE-detecting drones — with hands-on experience across the full build: mechanical and sensor configuration, SLAM, deep learning models, and edge deployment on Raspberry Pi and NVIDIA Jetson.</p>
-          <p data-i18n="about.p2">Outside engineering, I've spent over five years in <strong>scouting leadership</strong> — as an Air Scout Master trained with Hindustan Aeronautics Limited, and as a Contingent Leader representing India at an international jamboree in Singapore. That field-leadership background shapes how I run project teams too.</p>
-          <p data-i18n="about.p3">I've also built a record-setting <strong>femto satellite</strong>, a GPS-enabled safety wearable, and I'm currently open to freelance work in computer vision and applied robotics.</p>
+      <div class="hero-text">
+        <h1>Ashwanth <span>Kannan</span></h1>
+        <p class="role"><span id="typed">Robotics and AI engineer</span><span class="cursor"></span></p>
+        <p class="lead">I work on perception and learning-based control for assistive robots, from SLAM on edge hardware to computer vision.</p>
+        <div class="btns">
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn" href="https://www.linkedin.com/in/ashwanth-kannan" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/ashwanth-kannan" target="_blank" rel="noopener">GitHub</a>
         </div>
-        <div class="about-card reveal">
-          <div class="row"><span data-i18n="about.k1">Base</span><span data-i18n="about.v1">Coimbatore, IN</span></div>
-          <div class="row"><span data-i18n="about.k2">Degree</span><span data-i18n="about.v2">B.Tech CS (AI &amp; Robotics)</span></div>
-          <div class="row"><span data-i18n="about.k3">Institution</span><span data-i18n="about.v3">VIT, Chennai</span></div>
-          <div class="row"><span data-i18n="about.k4">Field role</span><span data-i18n="about.v4">Air Scout Master, Scout Master</span></div>
-          <div class="row"><span data-i18n="about.k5">Languages</span><span data-i18n="about.v5">Japanese (N5/N4, in progress)</span></div>
-          <div class="row"><span data-i18n="about.k6">Open to</span><span data-i18n="about.v6">Freelance / CV &amp; robotics</span></div>
+      </div>
+    </div>
+    <div class="hud">AMR-01 &nbsp;<b>ONLINE</b><br>MODE &nbsp;<b>SLAM + NAV</b><br>SENSOR &nbsp;<b>2D LIDAR</b></div>
+    <div class="scrollcue">SCROLL</div>
+  </section>
+
+  <section id="about" class="block">
+    <div class="wrap">
+      <p class="label">// 01 about</p>
+      <h2>About me</h2>
+      <div class="about">
+        <div class="reveal">
+          <p>From September 2025 to August 2026 I was a research and development intern in robotics and AI at Q DoTZ S.T.E.M. India in Chennai. There I developed SLAM and LiDAR-based navigation in ROS 2 and deployed it on NVIDIA Jetson hardware. I also led the Robotics and AI intern team.</p>
+          <p>I completed a B.Tech in Computer Science and Engineering, with a specialisation in Artificial Intelligence and Robotics, at Vellore Institute of Technology, Chennai, in 2026. My current academic project at VIT Bangalore is a retrieval-augmented assistant that answers questions on the scouting syllabus. Alongside my studies I take on freelance robotics work.</p>
+          <p>Robotics has interested me since childhood. In the longer term I would like to work on humanoid robots.</p>
+        </div>
+        <div class="panel specs reveal">
+          <h3>&gt; system specs</h3>
+          <div class="spec"><span>Studying</span><strong>PGP in AI, VIT Bangalore</strong></div>
+          <div class="spec"><span>Degree</span><strong>B.Tech CSE (AI and Robotics), 2026</strong></div>
+          <div class="spec"><span>Focus</span><strong>Perception and edge AI</strong></div>
+          <div class="spec"><span>Goal</span><strong>Humanoid robotics</strong></div>
+          <div class="spec"><span>Based in</span><strong>Bangalore, India</strong></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section blueprint-bg" id="education">
+  <section id="experience" class="block">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">02</span><span class="sec-title" data-i18n="sec.education">Education</span><span class="sec-line"></span></div>
-      <div class="tline">
-        <div class="titem reveal">
-          <div class="tperiod">2007 – 2010</div>
-          <div class="torg">SSVM Institutions, Mettupalayam, Coimbatore</div>
-          <div class="tcard"><div class="ttitle" data-i18n="edu1.t">LKG – Grade 1</div><div class="tdesc" data-i18n="edu1.d">Early schooling.</div></div>
+      <p class="label">// 02 experience</p>
+      <h2>Experience</h2>
+      <ul class="timeline">
+        <li class="panel reveal">
+          <div class="when">Dec 2026 to present</div>
+          <h3>Robotics Research and Development (Freelance)</h3>
+          <p class="where">Self-employed</p>
+          <p>Ongoing work on an assistive care robot for people with dementia and Alzheimer's disease. The project is at the proposal and early design stage.</p>
+        </li>
+        <li class="panel reveal">
+          <div class="when">Sep 2025 to Aug 2026</div>
+          <h3>Intern, Research and Development (Robotics and AI)</h3>
+          <p class="where">Q DoTZ S.T.E.M. India Pvt. Ltd., Chennai</p>
+          <p>Worked on an autonomous robotic system for collecting plant data in dense forests. I developed SLAM and LiDAR-based navigation in ROS 2 and deployed it on NVIDIA Jetson edge hardware. The UAV platforms were configured with ArduPilot and MAVLink, and I built computer vision models for edge inference. I led the Robotics and AI intern team of 12, for whom I prepared training material on Python and deep learning for computer vision.</p>
+        </li>
+        <li class="panel reveal">
+          <div class="when">Aug 2023 to Sep 2023</div>
+          <h3>R&amp;D Intern</h3>
+          <p class="where">Effica Automation Ltd., Coimbatore</p>
+          <p>Worked on industrial robotics and logistics automation with ABB and Fanuc robots. I built an IoT cloud feedback system for a robotic arm, which allowed real-time control and monitoring through a WhatsApp bot.</p>
+        </li>
+      </ul>
+
+      <p class="label" style="margin-top:56px">// 03 education</p>
+      <h2>Education</h2>
+      <div class="two">
+        <div class="panel reveal" style="padding:24px">
+          <div class="when">Aug 2026 to present</div>
+          <h3>Postgraduate Programme (PGP) in Artificial Intelligence</h3>
+          <p class="where" style="margin:0">VIT Bangalore</p>
         </div>
-        <div class="titem reveal">
-          <div class="tperiod">2010 – 2014</div>
-          <div class="torg">SSVM World School, Singanallur, Coimbatore</div>
-          <div class="tcard"><div class="ttitle" data-i18n="edu2.t">Grades 2 – 5</div><div class="tdesc" data-i18n="edu2.d">Primary schooling.</div></div>
-        </div>
-        <div class="titem reveal">
-          <div class="tperiod">2014 – 2017</div>
-          <div class="torg">Reeds World School, Kaikolampalayam, Coimbatore</div>
-          <div class="tcard"><div class="ttitle" data-i18n="edu3.t">Grades 6 – 8</div><div class="tdesc" data-i18n="edu3.d">Activities and societies: Brass Band, Aeromodelling, Robotics, Basketball, Swimming.</div></div>
-        </div>
-        <div class="titem reveal">
-          <div class="tperiod">2017 – 2021</div>
-          <div class="torg">SSVM Institutions, Mettupalayam, Coimbatore</div>
-          <div class="tcard"><div class="ttitle" data-i18n="edu4.t">Grades 9 – 12</div><div class="tdesc" data-i18n="edu4.d">Higher secondary schooling.</div></div>
-        </div>
-        <div class="titem reveal">
-          <div class="tperiod">2021 – 2025</div>
-          <div class="torg">Vellore Institute of Technology — Chennai, Melakottaiyur</div>
-          <div class="tcard"><div class="ttitle" data-i18n="edu5.t">B.Tech, Computer Science Engineering</div><div class="tdesc" data-i18n="edu5.d">Specialization in Artificial Intelligence and Robotics.</div></div>
-        </div>
-        <div class="titem reveal">
-          <div class="tperiod" data-i18n="edu6.p">2025 – 2026 · CONCURRENT</div>
-          <div class="torg">iTokyo Academy</div>
-          <div class="tcard"><div class="ttitle" data-i18n="edu6.t">Japanese language, N5 / N4</div></div>
+        <div class="panel reveal" style="padding:24px">
+          <div class="when">2026</div>
+          <h3>B.Tech, Computer Science and Engineering (Artificial Intelligence and Robotics)</h3>
+          <p class="where" style="margin:0">Vellore Institute of Technology, Chennai</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section blueprint-bg" id="experience">
+  <section id="projects" class="block">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">03</span><span class="sec-title" data-i18n="sec.experience">Experience</span><span class="sec-line"></span></div>
-      <div class="tline">
-        <div class="titem reveal">
-          <div class="tperiod">AUG 2023 – SEP 2023</div>
-          <div class="torg">Effica Automation · Intern · Coimbatore</div>
-          <div class="tcard"><div class="ttitle" data-i18n="exp1.t">Robotics &amp; automation intern</div><div class="tdesc" data-i18n="exp1.d">Developed an IoT-enabled robotic arm control system with WhatsApp bot integration for remote operation and feedback monitoring. Skills: robot programming, R&amp;D.</div></div>
-        </div>
-        <div class="titem reveal">
-          <div class="tperiod">SEP 2025 – JUN 2026</div>
-          <div class="torg">Q.DoTZ S.T.E.M. India Pvt Ltd · Full-time · Chennai</div>
-          <div class="tcard"><div class="ttitle" data-i18n="exp2.t">Research and Development Engineer — Lead, Robotics and AI Team</div><div class="tdesc" data-i18n="exp2.d">Leading drone systems R&amp;D (propulsion, sensor integration, SLAM/LiDAR navigation), deep learning on edge devices, and patent drafting for the Guardian of Flora autonomous forest-exploration project. Mentoring a team of interns on Python, CV, and drone flight dynamics.</div></div>
-        </div>
-        <div class="titem reveal">
-          <div class="tperiod" data-i18n="exp3.p">SEP 2025 – JUN 2026 · CONCURRENT</div>
-          <div class="torg">BRiX Networks · Full-time · Chennai</div>
-          <div class="tcard"><div class="ttitle" data-i18n="exp3.t">Developer</div><div class="tdesc" data-i18n="exp3.d">Concurrent development role alongside the Q DoTZ internship.</div></div>
-        </div>
+      <p class="label">// 04 projects</p>
+      <h2>Projects</h2>
+      <div class="grid">
+
+        <article class="card panel reveal">
+          <div class="top"><h3>Real-time PPE detection with YOLO11</h3><span class="badge done">completed</span></div>
+          <p>A computer vision system that checks whether construction workers wear hard hats, masks and safety vests, and flags missing equipment from a live camera feed. YOLO11l reached an mAP50 of 0.862. The smaller YOLO11n was chosen for the Raspberry Pi 5.</p>
+          <div class="tags"><span>Python</span><span>YOLO11</span><span>OpenCV</span><span>Raspberry Pi 5</span></div>
+          <a class="repo" href="https://github.com/ashwanth-kannan/realtime-ppe-detection-yolov11" target="_blank" rel="noopener">View repository &rarr;</a>
+        </article>
+
+        <article class="card panel reveal">
+          <div class="top"><h3>Scouting syllabus RAG assistant</h3><span class="badge wip">in progress</span></div>
+          <p>A retrieval-augmented assistant that answers questions on the Bharat Scouts and Guides syllabus, built on district training books and official sources. Support for Indian languages and speech input is planned. This is my Project 1 at VIT Bangalore.</p>
+          <div class="tags"><span>Generative AI</span><span>RAG</span><span>Python</span></div>
+          <p class="meta">Code to be published when the project is complete.</p>
+        </article>
+
+        <article class="card panel reveal">
+          <div class="top"><h3>Blockchain student records</h3><span class="badge wip">in progress</span></div>
+          <p>A student records system that keeps encrypted records off chain and stores only their hashes on a blockchain, so that any change to a record can be detected. The smart contract has been tested on a local Hardhat chain, and a paper is being written.</p>
+          <div class="tags"><span>Solidity</span><span>Hardhat</span><span>Encryption</span></div>
+          <p class="meta">Code to be published when the project is complete.</p>
+        </article>
+
+        <article class="card panel reveal">
+          <div class="top"><h3>AI smart mirror</h3><span class="badge">starter code</span></div>
+          <p>A two-way mirror on a Raspberry Pi that recognises enrolled users and responds to offline voice commands. It also switches home devices over MQTT. The software has unit tests but has not yet been tried on the mirror hardware.</p>
+          <div class="tags"><span>OpenCV</span><span>Vosk</span><span>MQTT</span><span>Raspberry Pi</span></div>
+          <a class="repo" href="https://github.com/ashwanth-kannan/ai-smart-mirror" target="_blank" rel="noopener">View repository &rarr;</a>
+        </article>
+
+        <article class="card panel reveal">
+          <div class="top"><h3>SoleGuard smart shoe</h3><span class="badge done">prototype</span></div>
+          <p>A shoe with a hidden button that sends an SOS text with the wearer's GPS location to an emergency contact. It works over SMS, so no smartphone or internet connection is needed. This was my final-year project at VIT Chennai.</p>
+          <div class="tags"><span>ESP32</span><span>GPS</span><span>GSM</span><span>Arduino</span></div>
+          <a class="repo" href="https://github.com/ashwanth-kannan/soleguard-smart-shoe" target="_blank" rel="noopener">View repository &rarr;</a>
+        </article>
+
+        <article class="card panel reveal">
+          <div class="top"><h3>Guardian of Flora</h3><span class="badge">design</span></div>
+          <p>Design of drones and ground robots that survey dense Indian forests and build a knowledge bank of medicinal plants. I worked on it at Q DoTZ, where it reached the proposal and design stage.</p>
+          <div class="tags"><span>ROS 2</span><span>PX4</span><span>Deep learning</span></div>
+          <a class="repo" href="https://github.com/ashwanth-kannan/guardian-of-flora" target="_blank" rel="noopener">View repository &rarr;</a>
+        </article>
+
+        <article class="card panel reveal">
+          <div class="top"><h3>Logistic automation system</h3><span class="badge">reports</span></div>
+          <p>Notes and weekly reports from my internship at Effica Automation. The work covered linking PLCs to the cloud over MQTT and adding cameras and LiDAR to robot arms for vision-guided handling.</p>
+          <div class="tags"><span>MQTT</span><span>AWS IoT</span><span>ROS</span></div>
+          <a class="repo" href="https://github.com/ashwanth-kannan/logistic-automation-system" target="_blank" rel="noopener">View repository &rarr;</a>
+        </article>
+
+      </div>
+
+      <div class="panel earlier reveal">
+        <div><span class="yr">2024 to 2025</span><p><strong>Autonomous weed controller robot.</strong> A vision-guided robot that detects and removes weeds at low cost, built as my capstone project with APSI Technologies.</p></div>
+        <div><span class="yr">2025</span><p><strong>Diabetic retinopathy detection.</strong> A screening model based on multi-label feature extraction and a feed-forward neural network.</p></div>
+        <div><span class="yr">2023</span><p><strong>Smart robotic arm.</strong> An Arduino robotic arm with servo control and programmable movement patterns.</p></div>
+        <div><span class="yr">2021</span><p><strong>Femto satellite for atmosphere monitoring.</strong> A small satellite launched by balloon to study the atmosphere, with the Dr. APJ Abdul Kalam International Foundation.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section blueprint-bg" id="scouting">
+  <section id="skills" class="block">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">04</span><span class="sec-title" data-i18n="sec.scouting">Scouting &amp; field leadership</span><span class="sec-line"></span></div>
-      <div class="tline">
-        <div class="tgroup-label reveal" data-i18n="scout.g1">Bharat Scouts and Guides — 5+ years</div>
-        <div class="titem reveal">
-          <div class="tperiod" data-i18n="sc1.p">NOV 2023 – PRESENT</div>
-          <div class="torg">Air Scout Master · Hindustan Aeronautics Limited, Bengaluru</div>
-          <div class="tcard"><div class="ttitle" data-i18n="sc1.t">Air Scout Master</div><div class="tdesc" data-i18n="sc1.d">7-day program run by HAL with The Bharat Scouts and Guides, Karnataka, covering the basics of the Indian Air Force and Air Scouting for leaders. Skills: aviation, pioneering.</div></div>
-        </div>
-        <div class="titem reveal">
-          <div class="tperiod" data-i18n="sc2.p">DEC 2023 – PRESENT</div>
-          <div class="torg">Scout Master · SNS Academy, Coimbatore</div>
-          <div class="tcard"><div class="ttitle" data-i18n="sc2.t">Scout Master</div><div class="tdesc" data-i18n="sc2.d">On-site scout leadership role.</div></div>
-        </div>
-        <div class="titem reveal">
-          <div class="tperiod">NOV 2025</div>
-          <div class="torg">Contingent Leader · The Singapore Scout Association · Sarimbun Scout Camp</div>
-          <div class="tcard"><div class="ttitle" data-i18n="sc3.t">Contingent Leader, International Jamboree</div><div class="tdesc" data-i18n="sc3.d">Represented India at the jamboree, fostering global brotherhood and strengthening leadership and teamwork skills alongside international scouting delegations.</div></div>
-        </div>
-        <div class="titem reveal">
-          <div class="tperiod">JUN 2021 – DEC 2024</div>
-          <div class="torg">Rover · Coimbatore</div>
-          <div class="tcard"><div class="ttitle" data-i18n="sc4.t">Rover</div><div class="tdesc" data-i18n="sc4.d">Advanced scouting program for young adults focused on adventure, service, and personal growth. Skills: leadership, outdoor adventures.</div></div>
-        </div>
-        <div class="titem reveal">
-          <div class="tperiod">JUN 2014 – MAR 2021</div>
-          <div class="torg">Rajyapuraskar Scout · New Delhi</div>
-          <div class="tcard"><div class="ttitle" data-i18n="sc5.t">Rajyapuraskar award</div><div class="tdesc" data-i18n="sc5.d">Presented by the Governor of Tamil Nadu, Thiru Banwarilal Purohit. Skills: survival skills, leadership development.</div></div>
-        </div>
-
-        <div class="tgroup-label reveal" data-i18n="scout.g2">Model United Nations &amp; debate</div>
-        <div class="titem reveal">
-          <div class="tperiod">AUG 2021 – APR 2025</div>
-          <div class="torg">The Debate Society of VITC · Chennai</div>
-          <div class="tcard"><div class="ttitle" data-i18n="sc6.t">Delegate and member</div><div class="tdesc" data-i18n="sc6.d">Public speaking and debate practice through Model United Nations-style simulations.</div></div>
-        </div>
-        <div class="titem reveal">
-          <div class="tperiod">MAR 2024</div>
-          <div class="torg">Japan International Cooperation Center (JICE) · Tokyo, Japan</div>
-          <div class="tcard"><div class="ttitle" data-i18n="sc7.t">Delegate, JENESYS SAARC exchange</div><div class="tdesc" data-i18n="sc7.d">Youth exchange program funded by the Japanese government, fostering mutual understanding between Japan and SAARC member countries.</div></div>
-        </div>
-        <div class="titem reveal">
-          <div class="tperiod">APR 2024 / FEB 2023 / AUG 2019</div>
-          <div class="torg">MUN Society VIT · FUTURE MUN (Christ University) · I.I.M.U.N. (Aamby Valley)</div>
-          <div class="tcard"><div class="ttitle" data-i18n="sc8.t">Delegate, multiple Model UN conferences</div><div class="tdesc" data-i18n="sc8.d">Represented assigned countries in negotiation and debate across three separate Model United Nations conferences.</div></div>
-        </div>
+      <p class="label">// 05 skills</p>
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="panel reveal"><h3>Robotics</h3><div class="chips"><span>ROS 2</span><span>SLAM</span><span>LiDAR navigation</span><span>ArduPilot</span><span>PX4</span><span>MAVLink</span><span>ABB and Fanuc</span></div></div>
+        <div class="panel reveal"><h3>Computer vision and AI</h3><div class="chips"><span>PyTorch</span><span>Ultralytics YOLO</span><span>OpenCV</span><span>CNNs</span><span>RAG</span></div></div>
+        <div class="panel reveal"><h3>Embedded and edge</h3><div class="chips"><span>NVIDIA Jetson</span><span>Raspberry Pi</span><span>ESP32</span><span>Arduino</span><span>MQTT</span><span>IoT</span></div></div>
+        <div class="panel reveal"><h3>Programming</h3><div class="chips"><span>Python</span><span>C++</span><span>SQL</span><span>Linux</span></div></div>
       </div>
     </div>
   </section>
 
-  <section class="section blueprint-bg" id="skills">
+  <section id="beyond" class="block beyond">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">05</span><span class="sec-title" data-i18n="sec.skills">Skills</span><span class="sec-line"></span></div>
-      <div class="skills-grid">
-        <div class="skill-cell reveal"><div class="stitle" data-i18n="sk1.t">Computer vision</div><div class="sitems" data-i18n="sk1.d">YOLO family (v8–v11)<br>Digital image processing<br>Facial recognition</div></div>
-        <div class="skill-cell reveal"><div class="stitle" data-i18n="sk2.t">Deep learning</div><div class="sitems" data-i18n="sk2.d">CNNs · FFBNN<br>Multi-label feature extraction<br>TinyML</div></div>
-        <div class="skill-cell reveal"><div class="stitle" data-i18n="sk3.t">Drones &amp; navigation</div><div class="sitems" data-i18n="sk3.d">ArduPilot · PX4 · MAVLink<br>SLAM · LiDAR navigation<br>ROS / ROS2</div></div>
-        <div class="skill-cell reveal"><div class="stitle" data-i18n="sk4.t">Embedded &amp; edge</div><div class="sitems" data-i18n="sk4.d">Raspberry Pi · NVIDIA Jetson<br>Arduino · ESP32<br>IoT integration</div></div>
-        <div class="skill-cell reveal"><div class="stitle" data-i18n="sk5.t">Languages &amp; tools</div><div class="sitems" data-i18n="sk5.d">Python<br>OpenCV · PyTorch<br>QGIS</div></div>
-        <div class="skill-cell reveal"><div class="stitle" data-i18n="sk6.t">Leadership</div><div class="sitems" data-i18n="sk6.d">Field &amp; team leadership (scouting)<br>Mentorship &amp; syllabus design<br>Public speaking &amp; negotiation (MUN)</div></div>
-      </div>
+      <p class="label">// 06 beyond engineering</p>
+      <h2>Beyond engineering</h2>
+      <p class="reveal">I have been active in the Bharat Scouts and Guides for many years. I hold the Rajyapuraskar award and trained as an Air Scout Master at Hindustan Aeronautics Limited in Bengaluru. In November 2025 I led a contingent from India at an international jamboree in Singapore. This work in the field has taught me much about running a team. I am also learning Japanese.</p>
     </div>
   </section>
 
-  <section class="section blueprint-bg" id="projects">
+  <section id="contact" class="block">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">06</span><span class="sec-title" data-i18n="sec.projects">Projects</span><span class="sec-line"></span></div>
-      <div class="projects-grid">
-
-        <div class="pcard reveal">
-          <div class="pid">SEP 2025 – JUN 2026<span class="org">Q DoTZ S.T.E.M INDIA</span></div>
-          <div><div class="pname">Guardian of Flora</div><div class="pdesc" data-i18n="pj1">Autonomous framework to explore and navigate dense Indian forests. Contributed to prototyping, patent drafting, and R&amp;D.</div></div>
+      <div class="panel contact reveal">
+        <p class="label">// 07 contact</p>
+        <h2 style="margin-bottom:14px">Let us build something</h2>
+        <p>You can write to me at <a href="mailto:ashwanthk.robo@gmail.com">ashwanthk.robo@gmail.com</a> or message me on LinkedIn. My code is on GitHub.</p>
+        <div class="btns">
+          <a class="btn primary" href="mailto:ashwanthk.robo@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/ashwanth-kannan" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/ashwanth-kannan" target="_blank" rel="noopener">GitHub profile</a>
         </div>
-
-        <div class="pcard reveal">
-          <div class="pid">JUN 2024 – DEC 2024<span class="org">VIT</span></div>
-          <div><div class="pname">Real-Time PPE Detection System (YOLOv11)</div><div class="pdesc" data-i18n="pj2">Real-time PPE monitoring on Raspberry Pi 5. Core pipeline reused across two further deployments below.</div></div>
-        </div>
-
-        <div class="pcard reveal">
-          <div class="pid">DEC 2024 – JUN 2025<span class="org">VIT &amp; APSI Technologies</span></div>
-          <div><div class="pname">Autonomous Weed Controller Robot</div><div class="pdesc" data-i18n="pj3">Vision-guided weed detection and elimination system with minimal environmental impact and low cost.</div></div>
-        </div>
-
-        <div class="pcard reveal">
-          <div class="pid">SEP 2023 – NOV 2023<span class="org">VIT</span></div>
-          <div><div class="pname">Construction Surveillance by Mobile Robot</div><div class="pdesc" data-i18n="pj4">Ground robot for site patrol, running the same YOLO detection core as the PPE system.</div></div>
-        </div>
-
-        <div class="pcard reveal">
-          <div class="pid">JAN 2024 – MAY 2024<span class="org">VIT</span></div>
-          <div><div class="pname">Construction PPE Surveillance via Drones</div><div class="pdesc" data-i18n="pj5">Aerial deployment of the PPE detection pipeline, issuing real-time compliance violation alerts.</div></div>
-        </div>
-
-        <div class="pcard reveal">
-          <div class="pid">JAN 2025 – MAY 2025<span class="org">VIT</span></div>
-          <div><div class="pname">Diabetic Retinopathy Detection (FFBNN)</div><div class="pdesc" data-i18n="pj6">Automated screening model using multi-label feature extraction and an FFBNN.</div></div>
-        </div>
-
-        <div class="pcard reveal">
-          <div class="pid">DEC 2024 – MAY 2025<span class="org">VIT</span></div>
-          <div><div class="pname">SoleGuard — Smart Shoe for Safety</div><div class="pdesc" data-i18n="pj7">GPS/GSM wearable sending SOS alerts with real-time location on a discreet trigger sequence.</div></div>
-        </div>
-
-        <div class="pcard reveal">
-          <div class="pid">JAN 2024 – MAR 2025<span class="org">VIT</span></div>
-          <div><div class="pname">AI-Powered Smart Mirror</div><div class="pdesc" data-i18n="pj8">Interactive mirror with AI voice control, facial recognition, and smart home integration.</div></div>
-        </div>
-
-        <div class="pcard reveal">
-          <div class="pid">AUG 2023 – SEP 2023<span class="org">Effica Automation</span></div>
-          <div><div class="pname">Logistic Automation System</div><div class="pdesc" data-i18n="pj9">IoT-enabled robotic arm control system with WhatsApp bot integration for remote operation.</div></div>
-        </div>
-
-        <div class="pcard reveal">
-          <div class="pid">MAR 2023 – AUG 2023<span class="org">VIT</span></div>
-          <div><div class="pname">Smart Robotic Arm</div><div class="pdesc" data-i18n="pj10">Arduino-powered robotic arm with precision servo control and customizable movement patterns.</div></div>
-        </div>
-
-        <div class="pcard reveal">
-          <div class="pid">JAN 2021 – FEB 2021<span class="org">Dr. APJ Abdul Kalam International Foundation</span></div>
-          <div><div class="pname">Femto Satellite — Atmosphere Monitoring</div><div class="pdesc" data-i18n="pj11">A 14–50g satellite launched by balloon to study atmospheric elements and effects on seeds/materials.</div></div>
-        </div>
-
       </div>
     </div>
   </section>
+</main>
 
-  <footer id="hello" class="blueprint-bg">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">07</span><span class="sec-title" data-i18n="sec.contact">Contact me</span><span class="sec-line"></span></div>
+<footer>Ashwanth Kannan · <a href="mailto:ashwanthk.robo@gmail.com">ashwanthk.robo@gmail.com</a> · last updated December 2026</footer>
 
-      <div class="contact-layout">
-        <div class="contact-left">
-          <h2 class="contact-title reveal" data-i18n="ct.title">Let's meet!</h2>
-          <div class="contact-lines reveal">
-            <p data-i18n="ct.l1">Let's talk.</p>
-            <p data-i18n="ct.l2">Tell me about your project.</p>
-            <p data-i18n="ct.l3">We can do so much together 🤟</p>
-          </div>
-
-          <div class="contact-items">
-            <a class="citem reveal" href="mailto:ashwanthk.robo@gmail.com">
-              <span class="ck" data-i18n="ct.k1">If you want to mail</span>
-              <span class="cv">ashwanthk.robo@gmail.com</span>
-            </a>
-            <a class="citem reveal" href="tel:+918072185233">
-              <span class="ck" data-i18n="ct.k2">If you want to hear my voice</span>
-              <span class="cv">+91 80721 85233</span>
-            </a>
-            <div class="citem reveal">
-              <span class="ck" data-i18n="ct.k3">Based in</span>
-              <span class="cv" data-i18n="ct.v3">Coimbatore, Tamil Nadu, India</span>
-            </div>
-          </div>
-
-          <div class="contact-socials reveal">
-            <a href="https://www.linkedin.com/in/ashwanth-kannan/" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://github.com/ashwanth-kannan" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://instagram.com/ashwanth_kannan" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://t.me/ashwanth_k_7" target="_blank" rel="noopener">Telegram</a>
-          </div>
-        </div>
-
-        <div class="contact-right reveal">
-          <h3 class="form-title" data-i18n="ct.formtitle">Send me a message 🚀</h3>
-          <form id="contact-form" novalidate>
-            <label class="field">
-              <span class="flabel" data-i18n="ct.fname">What's your name?</span>
-              <input type="text" name="name" placeholder="Ashwanth Kannan" data-i18n-ph="ct.phname" required>
-            </label>
-            <label class="field">
-              <span class="flabel" data-i18n="ct.femail">What's your email?</span>
-              <input type="email" name="email" placeholder="you@example.com" data-i18n-ph="ct.phemail" required>
-            </label>
-            <label class="field">
-              <span class="flabel" data-i18n="ct.fmsg">Your message...</span>
-              <textarea name="message" rows="5" placeholder="Tell me about your project" data-i18n-ph="ct.phmsg" required></textarea>
-            </label>
-            <div class="hp-field" aria-hidden="true">
-              <label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
-            </div>
-            <button type="submit" class="submit-btn" id="submit-btn" data-i18n="ct.send">Send message</button>
-            <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-</div>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-gsap.registerPlugin(ScrollTrigger);
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* custom cursor — GSAP quickTo for smooth trailing */
-(function(){
-  if(window.matchMedia('(pointer:coarse)').matches) return;
-  var dot = document.getElementById('cursor-dot');
-  var ring = document.getElementById('cursor-ring');
-  gsap.set([dot, ring], {xPercent:-50, yPercent:-50});
-  var dotX = gsap.quickTo(dot, 'x', {duration:0.05, ease:'power1.out'});
-  var dotY = gsap.quickTo(dot, 'y', {duration:0.05, ease:'power1.out'});
-  var ringX = gsap.quickTo(ring, 'x', {duration:0.35, ease:'power3.out'});
-  var ringY = gsap.quickTo(ring, 'y', {duration:0.35, ease:'power3.out'});
-  window.addEventListener('mousemove', function(e){
-    dotX(e.clientX); dotY(e.clientY);
-    ringX(e.clientX); ringY(e.clientY);
-  });
-  document.querySelectorAll('a, button, input, textarea, .tcard, .skill-cell, .pcard, .citem').forEach(function(el){
-    el.addEventListener('mouseenter', function(){ ring.classList.add('hover'); });
-    el.addEventListener('mouseleave', function(){ ring.classList.remove('hover'); });
-  });
-})();
+  /* scroll reveal */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-/* scroll progress rail */
-gsap.to('#railgauge-fill', {
-  height:'100%', ease:'none',
-  scrollTrigger:{ trigger:document.body, start:'top top', end:'bottom bottom', scrub:true }
-});
-
-/* nav brand: name fades in once past the hero */
-ScrollTrigger.create({
-  trigger:'header.hero', start:'bottom top',
-  onEnter: function(){ document.getElementById('brand-text').classList.add('show'); },
-  onLeaveBack: function(){ document.getElementById('brand-text').classList.remove('show'); }
-});
-
-/* section reveal cascade — staggered fade + rise per group */
-var claimed = new Set();
-document.querySelectorAll('.about-grid, .tline, .skills-grid, .projects-grid, .contact-items').forEach(function(group){
-  var items = group.querySelectorAll(':scope > .reveal');
-  if(!items.length) return;
-  items.forEach(function(el){ claimed.add(el); });
-  gsap.fromTo(items, {opacity:0, y:34}, {
-    opacity:1, y:0, duration:0.8, ease:'power3.out', stagger:0.12,
-    scrollTrigger:{ trigger:group, start:'top 85%' }
-  });
-});
-/* anything left over (section heads, standalone blocks) reveals on its own */
-gsap.utils.toArray('.reveal').forEach(function(el){
-  if(claimed.has(el)) return;
-  gsap.fromTo(el, {opacity:0, y:24}, {
-    opacity:1, y:0, duration:0.7, ease:'power3.out',
-    scrollTrigger:{ trigger:el, start:'top 88%' }
-  });
-});
-
-/* mouse-follow 3D tilt on project & timeline cards */
-(function(){
-  if(window.matchMedia('(pointer:coarse)').matches) return;
-  document.querySelectorAll('.pcard, .tcard').forEach(function(card){
-    var rx = gsap.quickTo(card, 'rotationX', {duration:0.4, ease:'power3.out'});
-    var ry = gsap.quickTo(card, 'rotationY', {duration:0.4, ease:'power3.out'});
-    var ty = gsap.quickTo(card, 'y', {duration:0.4, ease:'power3.out'});
-    gsap.set(card, {transformPerspective:700});
-    card.addEventListener('mousemove', function(e){
-      var r = card.getBoundingClientRect();
-      var px = (e.clientX - r.left)/r.width - 0.5;
-      var py = (e.clientY - r.top)/r.height - 0.5;
-      rx(py*-6); ry(px*8); ty(-3);
+  /* card tilt */
+  document.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+      if (!reduce) c.style.transform = `rotateX(${(0.5 - y) * 8}deg) rotateY(${(x - 0.5) * 10}deg) translateZ(6px)`;
     });
-    card.addEventListener('mouseleave', function(){ rx(0); ry(0); ty(0); });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
   });
-})();
 
-/* active nav link */
-var sections = document.querySelectorAll('section[id], header[id], footer[id]');
-var navLinks = document.querySelectorAll('.navlinks a');
-window.addEventListener('scroll', function(){
-  var pos = window.scrollY + 120;
-  sections.forEach(function(sec){
-    if(pos >= sec.offsetTop && pos < sec.offsetTop + sec.offsetHeight){
-      navLinks.forEach(function(a){
-        a.classList.toggle('active', a.getAttribute('href') === '#'+sec.id);
-      });
-    }
-  });
-});
-
-/* ===== contact form =====
-   Sends through Web3Forms — no server, nothing to keep running.
-   SETUP (one time, ~2 minutes):
-     1. Go to https://web3forms.com
-     2. Enter ashwanthk.robo@gmail.com and press "Create Access Key"
-     3. They email you a key that looks like: 1a2b3c4d-5e6f-7890-abcd-ef1234567890
-     4. Paste it below, replacing PASTE_YOUR_ACCESS_KEY_HERE
-   Until the key is set, the form falls back to opening the visitor's mail app. */
-var WEB3FORMS_KEY = '612a8b84-931f-44dc-baab-c75c7e854912';
-var CONTACT_ENDPOINT = 'https://api.web3forms.com/submit';
-var CONTACT_EMAIL = 'ashwanthk.robo@gmail.com';
-
-(function(){
-  var form = document.getElementById('contact-form');
-  var note = document.getElementById('form-note');
-  var btn  = document.getElementById('submit-btn');
-  if(!form) return;
-
-  function say(msg, tone){
-    note.textContent = msg;
-    note.style.color = tone === 'error' ? 'var(--red)'
-                     : tone === 'ok'    ? 'var(--ok)'
-                     : 'var(--ink-500)';
+  /* typed role */
+  const roles = ['Robotics and AI engineer', 'Computer vision on the edge', 'ROS 2 and SLAM', 'Future humanoid builder'];
+  const el = document.getElementById('typed');
+  if (!reduce) {
+    let i = 0, j = roles[0].length, del = true;
+    const tick = () => {
+      const w = roles[i];
+      if (del) { j--; if (j <= 0) { del = false; i = (i + 1) % roles.length; } }
+      else { j++; if (j >= roles[i].length) { del = true; el.textContent = roles[i]; return setTimeout(tick, 1800); } }
+      el.textContent = roles[i].slice(0, Math.max(j, 0));
+      setTimeout(tick, del ? 35 : 70);
+    };
+    setTimeout(tick, 2200);
   }
 
-  function mailtoFallback(name, email, message){
-    var subject = 'Portfolio enquiry from ' + name;
-    var body = message + '\n\n—\n' + name + '\n' + email;
-    window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' +
-      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  }
+  /* 3D mobile robot: LiDAR rover mapping a room while it drives */
+  const canvas = document.getElementById('scene');
+  let ok = false;
+  try { ok = !!window.THREE && !!(canvas.getContext('webgl2') || canvas.getContext('webgl')); } catch (e) { ok = false; }
+  if (!ok) { canvas.style.display = 'none'; }
+  else {
+    const T = THREE;
+    const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputEncoding = T.sRGBEncoding;
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.9;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFSoftShadowMap;
 
-  form.addEventListener('submit', async function(e){
-    e.preventDefault();
+    const scene = new T.Scene();
+    scene.fog = new T.Fog(0x060d14, 14, 32);
+    const cam = new T.PerspectiveCamera(36, 1, 0.1, 100);
 
-    var name    = form.name.value.trim();
-    var email   = form.email.value.trim();
-    var message = form.message.value.trim();
-    var company = form.company.value;   // honeypot
+    /* studio reflections */
+    const env = new T.Scene();
+    env.add(new T.Mesh(new T.BoxGeometry(30, 16, 30), new T.MeshBasicMaterial({ color: 0x1a222a, side: T.BackSide })));
+    const softbox = (w, h, x, y, z, c, ry = 0, rx = 0) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: c, side: T.DoubleSide })); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); env.add(m); };
+    softbox(10, 4, 0, 7.5, 0, 0xffffff, 0, Math.PI / 2);
+    softbox(6, 6, -14, 3, 0, 0x9fe9ff, Math.PI / 2);
+    softbox(6, 6, 14, 3, 4, 0xffd2b0, -Math.PI / 2);
+    softbox(12, 3, 0, 3, -14, 0xcfd8de);
+    scene.environment = new T.PMREMGenerator(renderer).fromScene(env, 0.04).texture;
 
-    if(!name || !email || !message){
-      say('Please fill in all three fields.', 'error');
-      return;
-    }
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
-      say('That email address doesn’t look right.', 'error');
-      return;
-    }
+    scene.add(new T.HemisphereLight(0xbfe6ff, 0x0a1218, 0.35));
+    const key = new T.DirectionalLight(0xffffff, 1.5);
+    key.position.set(6, 12, 7); key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048);
+    Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 30 });
+    key.shadow.bias = -0.0004;
+    scene.add(key);
+    const rim = new T.PointLight(0x38e1ff, 1.4, 18); rim.position.set(-5, 4, -4); scene.add(rim);
 
-    /* no key configured yet — hand straight off to the visitor's mail app */
-    if(WEB3FORMS_KEY === 'PASTE_YOUR_ACCESS_KEY_HERE'){
-      say('Opening your mail app…');
-      mailtoFallback(name, email, message);
-      return;
-    }
+    /* materials */
+    const shell = new T.MeshPhysicalMaterial({ color: 0x1f262d, metalness: 0.35, roughness: 0.4, clearcoat: 0.6, clearcoatRoughness: 0.25 });
+    const paint = new T.MeshPhysicalMaterial({ color: 0xe56a12, metalness: 0.15, roughness: 0.38, clearcoat: 0.8, clearcoatRoughness: 0.2 });
+    const alu = new T.MeshStandardMaterial({ color: 0xb9c2c9, metalness: 0.9, roughness: 0.28 });
+    const darkAlu = new T.MeshStandardMaterial({ color: 0x3a4249, metalness: 0.7, roughness: 0.4 });
+    const rubber = new T.MeshStandardMaterial({ color: 0x0d0f11, roughness: 0.9 });
+    const glass = new T.MeshPhysicalMaterial({ color: 0x050607, metalness: 0.2, roughness: 0.05, clearcoat: 1 });
+    const led = new T.MeshStandardMaterial({ color: 0x38e1ff, emissive: 0x38e1ff, emissiveIntensity: 1.8 });
+    const green = new T.MeshStandardMaterial({ color: 0x4be39a, emissive: 0x4be39a, emissiveIntensity: 1.5 });
 
-    btn.disabled = true;
-    say('Sending…');
+    const add = (geo, mat, parent, x = 0, y = 0, z = 0) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; };
+    const cyl = (rt, rb, h, seg = 40) => new T.CylinderGeometry(rt, rb, h, seg);
+    const rbox = (w, h, d, r) => {
+      const s = new T.Shape(), x = -w / 2, y = -d / 2;
+      s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+      s.lineTo(x + w, y + d - r); s.quadraticCurveTo(x + w, y + d, x + w - r, y + d);
+      s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r);
+      s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+      const g = new T.ExtrudeGeometry(s, { depth: h, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 3 });
+      g.rotateX(-Math.PI / 2); return g;
+    };
 
-    var controller = new AbortController();
-    var timeout = setTimeout(function(){ controller.abort(); }, 30000);
+    const world = new T.Group(); scene.add(world);
 
-    try{
-      var res = await fetch(CONTACT_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: 'Portfolio enquiry from ' + name,
-          from_name: 'Portfolio contact form',
-          name: name,
-          email: email,
-          message: message,
-          botcheck: company            /* honeypot: Web3Forms drops it if filled */
-        }),
-        signal: controller.signal
-      });
-      clearTimeout(timeout);
+    /* floor */
+    const floor = new T.Mesh(new T.CircleGeometry(18, 64), new T.MeshStandardMaterial({ color: 0x0c151c, metalness: 0.3, roughness: 0.6 }));
+    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; world.add(floor);
+    const grid = new T.GridHelper(36, 36, 0x2a6f86, 0x16303c);
+    grid.position.y = 0.002; grid.material.transparent = true; grid.material.opacity = 0.3; world.add(grid);
 
-      var data = await res.json().catch(function(){ return {}; });
+    /* obstacles the robot maps */
+    const obstacles = [];
+    const crateMat = new T.MeshStandardMaterial({ color: 0x5b4a36, roughness: 0.8, metalness: 0.05 });
+    const ob = (m) => { obstacles.push(m); return m; };
+    [[0, 0, 1.1, 1.1, 1.0], [0.9, 0.5, 0.7, 0.7, 0.7], [-5.2, -1.6, 1.0, 1.4, 1.1], [5.6, 2.9, 1.2, 0.9, 1.0], [2.2, -4.8, 0.9, 0.9, 1.3]].forEach(([x, z, w, d, h]) => ob(add(new T.BoxGeometry(w, h, d), crateMat, world, x, h / 2, z)));
+    [[-1.4, 1.6], [2.4, 1.5], [-2.6, -3.0], [-3.8, 4.1]].forEach(([x, z]) => {
+      ob(add(cyl(0.32, 0.32, 2.6, 32), darkAlu, world, x, 1.3, z));
+      add(cyl(0.34, 0.34, 0.12, 32), paint, world, x, 0.06, z);
+    });
+    ob(add(new T.BoxGeometry(4.2, 1.0, 0.2), shell, world, 1.0, 0.5, 5.4));
+    ob(add(new T.BoxGeometry(0.2, 1.0, 3.6), shell, world, 6.4, 0.5, -1.0));
 
-      if(res.ok && data.success){
-        form.reset();
-        say('Thanks — your message is on its way. I’ll reply soon.', 'ok');
-      } else {
-        say(data.message || 'Something went wrong. Please try again.', 'error');
+    /* route through the room */
+    const route = new T.CatmullRomCurve3([
+      [3.5, -1.4], [2.0, -2.7], [-0.4, -2.3], [-2.0, -0.6], [-3.4, 0.6], [-2.8, 2.8], [-0.8, 3.6], [1.2, 3.2], [3.4, 3.9], [4.2, 0.4]
+    ].map(([x, z]) => new T.Vector3(x, 0, z)), true, 'catmullrom', 0.5);
+    const routeLen = route.getLength();
+    const pathLine = new T.Line(new T.BufferGeometry().setFromPoints(route.getSpacedPoints(240).map(p => p.setY(0.02))), new T.LineDashedMaterial({ color: 0xff8a3d, dashSize: 0.18, gapSize: 0.14, transparent: true, opacity: 0.7 }));
+    pathLine.computeLineDistances(); world.add(pathLine);
+
+    /* the robot */
+    const bot = new T.Group(); world.add(bot);
+    const WR = 0.27;
+    add(rbox(1.1, 0.34, 1.5, 0.18), shell, bot, 0, 0.14, 0);
+    add(new T.BoxGeometry(1.16, 0.07, 0.08), paint, bot, 0, 0.3, 0.78);
+    add(new T.BoxGeometry(1.16, 0.07, 0.08), paint, bot, 0, 0.3, -0.78);
+    add(new T.BoxGeometry(0.5, 0.05, 0.02), led, bot, 0, 0.36, 0.8);
+    add(new T.BoxGeometry(0.18, 0.05, 0.02), new T.MeshStandardMaterial({ color: 0xff3020, emissive: 0xff2010, emissiveIntensity: 1.4 }), bot, -0.32, 0.36, -0.8);
+    add(new T.BoxGeometry(0.18, 0.05, 0.02), new T.MeshStandardMaterial({ color: 0xff3020, emissive: 0xff2010, emissiveIntensity: 1.4 }), bot, 0.32, 0.36, -0.8);
+
+    const wheels = [];
+    [[-0.62, 0.48], [0.62, 0.48], [-0.62, -0.48], [0.62, -0.48]].forEach(([x, z]) => {
+      const w = new T.Group(); w.position.set(x, WR, z); bot.add(w);
+      add(cyl(WR, WR, 0.2, 40), rubber, w).rotation.z = Math.PI / 2;
+      add(cyl(0.17, 0.17, 0.21, 32), alu, w).rotation.z = Math.PI / 2;
+      for (let i = 0; i < 5; i++) { const sp = add(new T.BoxGeometry(0.22, 0.04, 0.26), darkAlu, w); sp.rotation.x = i / 5 * Math.PI; }
+      add(cyl(0.05, 0.05, 0.23, 16), alu, w).rotation.z = Math.PI / 2;
+      wheels.push(w);
+    });
+
+    /* upper deck on standoffs */
+    [[-0.38, 0.5], [0.38, 0.5], [-0.38, -0.5], [0.38, -0.5]].forEach(([x, z]) => add(cyl(0.035, 0.035, 0.3, 12), alu, bot, x, 0.66, z));
+    add(rbox(0.95, 0.03, 1.25, 0.12), darkAlu, bot, 0, 0.8, 0);
+    /* compute box with heatsink */
+    add(new T.BoxGeometry(0.5, 0.12, 0.42), shell, bot, 0, 0.58, -0.15);
+    for (let i = 0; i < 7; i++) add(new T.BoxGeometry(0.02, 0.07, 0.38), alu, bot, -0.18 + i * 0.06, 0.675, -0.15);
+    add(new T.BoxGeometry(0.06, 0.03, 0.02), green, bot, 0.18, 0.6, 0.065);
+    /* depth camera at the front */
+    add(new T.BoxGeometry(0.6, 0.12, 0.1), shell, bot, 0, 0.9, 0.55);
+    [-0.17, 0, 0.17].forEach(x => add(cyl(0.035, 0.035, 0.02, 20), glass, bot, x, 0.9, 0.61).rotation.x = Math.PI / 2);
+    /* LiDAR */
+    const LIDAR_Y = 1.0;
+    add(cyl(0.16, 0.17, 0.1, 40), darkAlu, bot, 0, 0.87, 0);
+    const head = new T.Group(); head.position.y = LIDAR_Y; bot.add(head);
+    add(cyl(0.15, 0.15, 0.12, 40), shell, head);
+    add(cyl(0.152, 0.152, 0.05, 40), glass, head, 0, 0.01, 0);
+    add(new T.BoxGeometry(0.02, 0.03, 0.04), led, head, 0, 0.01, 0.15);
+    add(cyl(0.12, 0.15, 0.03, 40), alu, head, 0, 0.075, 0);
+    /* antenna and status light */
+    add(cyl(0.012, 0.012, 0.45, 8), rubber, bot, -0.4, 1.02, -0.55);
+    add(new T.SphereGeometry(0.03, 12, 8), led, bot, -0.4, 1.25, -0.55);
+    const beacon = add(cyl(0.05, 0.05, 0.05, 20), green, bot, 0.4, 0.84, -0.55);
+
+    /* scan fan */
+    const fan = new T.Mesh(new T.CircleGeometry(4.5, 32, -0.25, 0.5), new T.MeshBasicMaterial({ color: 0x38e1ff, transparent: true, opacity: 0.1, side: T.DoubleSide, depthWrite: false }));
+    fan.rotation.x = -Math.PI / 2; fan.position.y = LIDAR_Y; world.add(fan);
+
+    /* point clouds: live scan and the map it builds */
+    const cloud = (n, color, size, op) => {
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(n * 3).fill(999), 3));
+      const p = new T.Points(g, new T.PointsMaterial({ color, size, transparent: true, opacity: op, depthWrite: false })); world.add(p); return p;
+    };
+    const LIVE = 360, MAP = 5000;
+    const live = cloud(LIVE, 0x38e1ff, 0.07, 0.95), map = cloud(MAP, 0x7fd8ee, 0.045, 0.45);
+    let liveI = 0, mapI = 0;
+    const ray = new T.Raycaster(); ray.far = 5.5;
+    const origin = new T.Vector3(), dir = new T.Vector3(), up = new T.Vector3(0, 1, 0);
+
+    let mx = 0, my = 0, wide = true;
+    addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
+    const layout = () => {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+      wide = w > 860; world.position.x = wide ? 3.6 : 0;
+    };
+    new ResizeObserver(layout).observe(canvas); layout();
+
+    let visible = true;
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(canvas);
+    const clock = new T.Clock();
+    const SPEED = 1.0;
+    let u = 0, spin = 0;
+    const pos = new T.Vector3(), tan = new T.Vector3();
+    const place = () => {
+      route.getPointAt(u, pos); route.getTangentAt(u, tan);
+      bot.position.set(pos.x, 0, pos.z);
+      bot.rotation.y = Math.atan2(tan.x, tan.z);
+    };
+    place();
+
+    const frame = () => {
+      requestAnimationFrame(frame);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      if (!visible) return;
+      if (!reduce) {
+        u = (u + SPEED * dt / routeLen) % 1;
+        place();
+        wheels.forEach(w => { w.rotation.x += SPEED * dt / WR; });
+        spin += dt * 9;
+        head.rotation.y = spin;
+        beacon.material.emissiveIntensity = 0.6 + (Math.sin(clock.elapsedTime * 5) > 0 ? 1.2 : 0);
+
+        /* cast a slice of LiDAR rays this frame */
+        world.updateMatrixWorld(true);
+        origin.set(bot.position.x, LIDAR_Y, bot.position.z);
+        const lp = live.geometry.attributes.position, mp = map.geometry.attributes.position;
+        const base = spin + bot.rotation.y;
+        for (let k = 0; k < 24; k++) {
+          const a = base + (k / 24) * 0.5 - 0.25;
+          dir.set(Math.sin(a), 0, Math.cos(a));
+          ray.set(origin.clone().applyMatrix4(world.matrixWorld), dir);
+          const hit = ray.intersectObjects(obstacles, false)[0];
+          if (hit) {
+            const p = world.worldToLocal(hit.point.clone());
+            lp.setXYZ(liveI, p.x, p.y, p.z); liveI = (liveI + 1) % LIVE;
+            if (Math.random() < 0.35) { mp.setXYZ(mapI, p.x, 0.03, p.z); mapI = (mapI + 1) % MAP; }
+          }
+        }
+        lp.needsUpdate = true; mp.needsUpdate = true;
+        fan.position.set(bot.position.x, LIDAR_Y, bot.position.z);
+        fan.rotation.z = base - Math.PI / 2;
+        pathLine.material.dashOffset = (pathLine.material.dashOffset || 0) - dt * 0.4;
       }
-    } catch(err){
-      clearTimeout(timeout);
-      /* offline or blocked — hand off to their mail app so the message isn't lost */
-      say('Couldn’t send just now — opening your mail app instead…', 'error');
-      setTimeout(function(){ mailtoFallback(name, email, message); }, 900);
-    } finally {
-      btn.disabled = false;
-    }
-  });
-})();
-
-/* light / dark theme toggle */
-(function(){
-  var btn = document.getElementById('themetoggle');
-  var root = document.documentElement;
-  btn.addEventListener('click', function(){
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try{ localStorage.setItem('ak-theme', next); }catch(e){}
-  });
-  /* follow the OS if the visitor has never picked a theme here */
-  var mq = window.matchMedia('(prefers-color-scheme: dark)');
-  mq.addEventListener('change', function(e){
-    try{ if(localStorage.getItem('ak-theme')) return; }catch(err){}
-    root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
-  });
-})();
-
-/* mobile nav toggle */
-var toggle = document.getElementById('navtoggle');
-var navlinksEl = document.getElementById('navlinks');
-toggle.addEventListener('click', function(){ navlinksEl.classList.toggle('open'); });
-navlinksEl.querySelectorAll('a').forEach(function(a){
-  a.addEventListener('click', function(){ navlinksEl.classList.remove('open'); });
-});
-
-/* startup cluster: 0 to peak, then reveal name */
-(function(){
-  var introEl = document.getElementById('intro');
-  var heroEls = document.querySelectorAll('.reveal-hero');
-
-  function revealHero(){
-    gsap.to(heroEls, {opacity:1, y:0, duration:0.75, ease:'power2.out', stagger:0.12,
-      onStart: function(){ heroEls.forEach(function(el){ el.classList.add('in'); }); }
-    });
+      cam.position.set((wide ? 0.4 : 0) + mx * 2.2, 7.2 - my * 1.5, wide ? 13 : 15);
+      cam.lookAt(world.position.x * 0.6, 0.6, 0.5);
+      renderer.render(scene, cam);
+    };
+    frame();
   }
-
-  if(!introEl){ revealHero(); return; }
-
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    introEl.style.display = 'none';
-    revealHero();
-    return;
-  }
-  document.body.style.overflow = 'hidden';
-
-  function buildTicks(svg, count, redlineCount, r1, r2){
-    var ns = 'http://www.w3.org/2000/svg';
-    for(var i=0;i<count;i++){
-      var angle = -120 + i*(240/(count-1));
-      var rad = angle*Math.PI/180;
-      var isRedline = i >= count - redlineCount;
-      var x1 = 100 + r1*Math.sin(rad), y1 = 100 - r1*Math.cos(rad);
-      var x2 = 100 + r2*Math.sin(rad), y2 = 100 - r2*Math.cos(rad);
-      var line = document.createElementNS(ns,'line');
-      line.setAttribute('x1',x1); line.setAttribute('y1',y1);
-      line.setAttribute('x2',x2); line.setAttribute('y2',y2);
-      line.setAttribute('class','g-tick'+(isRedline?' redline':''));
-      svg.insertBefore(line, svg.firstChild);
-    }
-  }
-  buildTicks(document.getElementById('svg-left'), 10, 2, 68, 82);
-  buildTicks(document.getElementById('svg-main'), 16, 2, 74, 92);
-  buildTicks(document.getElementById('svg-right'), 11, 2, 66, 80);
-
-  var needles = {
-    left: document.getElementById('needle-left'),
-    main: document.getElementById('needle-main'),
-    right: document.getElementById('needle-right')
-  };
-  var vals = {
-    left: document.getElementById('val-left'),
-    main: document.getElementById('val-main'),
-    right: document.getElementById('val-right')
-  };
-  var MAX = { left: 100, main: 445, right: 9.0 };
-  var finished = false, fallback;
-
-  function finish(){
-    if(finished) return;
-    finished = true;
-    clearTimeout(fallback);
-    gsap.to(introEl, {opacity:0, duration:0.75, ease:'power2.inOut', onComplete:function(){
-      introEl.style.display = 'none';
-      document.body.style.overflow = '';
-      revealHero();
-    }});
-  }
-  fallback = setTimeout(finish, 4200);
-
-  var proxy = {p:0};
-  var tl = gsap.timeline({
-    onComplete: function(){ gsap.delayedCall(0.5, finish); }
-  });
-  tl.to(proxy, {
-    p:1, duration:1.6, ease:'power3.out',
-    onUpdate: function(){
-      var e = proxy.p;
-      var deg = -120 + e*240;
-      var rot = 'rotate('+deg+' 100 100)';
-      needles.left.setAttribute('transform', rot);
-      needles.main.setAttribute('transform', rot);
-      needles.right.setAttribute('transform', rot);
-      vals.left.textContent = Math.round(e*MAX.left);
-      vals.main.textContent = String(Math.round(e*MAX.main)).padStart(3,'0');
-      vals.right.textContent = (e*MAX.right).toFixed(1);
-    }
-  });
-
-  introEl.addEventListener('click', finish);
-})();
-
-/* ===== i18n: English / Tamil / Japanese / German ===== */
-var I18N = {
-  en: {},   /* English is the markup default */
-
-  ta: {
-    'nav.about':'என்னைப் பற்றி','nav.education':'கல்வி','nav.experience':'அனுபவம்',
-    'nav.scouting':'சாரணியம்','nav.skills':'திறன்கள்','nav.projects':'திட்டங்கள்','nav.hello':'தொடர்பு',
-    'hero.catch':'எண்ணம் முதல் இயக்கம் வரை.',
-    'hero.role':'ரோபாட்டிக்ஸ் & AI பொறியாளர்',
-    'hero.sub':'நான் அடிப்படையில் ஒரு உருவாக்குபவன் — ஆர்வமுள்ளவன், நேரடியாகச் செயல்படுபவன், வழிமுறைகள் இல்லாத சிக்கல்களால் ஈர்க்கப்படுபவன். விஷயங்கள் எப்படி இயங்குகின்றன என்பதை அடிப்படையிலிருந்து புரிந்துகொள்வதும், தெரியாதபோது வேகமாகக் கற்பதும், குழுவை உடன் அழைத்துச் செல்வதும் எனக்குப் பிடிக்கும்.',
-    
-    'misc.scroll':'உருட்டவும்','misc.scrollcap':'உருட்டு','misc.topspeed':'அதிகபட்ச வேகம்','misc.redline':'சிவப்புக் கோடு',
-    'sec.about':'என்னைப் பற்றி','sec.education':'கல்வி','sec.experience':'அனுபவம்',
-    'sec.scouting':'சாரணியம் & கள தலைமை','sec.skills':'திறன்கள்','sec.projects':'திட்டங்கள்','sec.contact':'என்னைத் தொடர்புகொள்ள',
-    'about.p1':'நான் <strong>தன்னாட்சி வழிசெலுத்தல், கணினிப் பார்வை மற்றும் உட்பொதிக்கப்பட்ட AI அமைப்புகளில்</strong> பணியாற்றுகிறேன் — காடுகளை ஆராயும் தரை ரோபோக்கள் முதல் PPE கண்டறியும் ட்ரோன்கள் வரை — முழு உருவாக்கத்திலும் நேரடி அனுபவத்துடன்: இயந்திர மற்றும் சென்சார் அமைப்பு, SLAM, ஆழ்ந்த கற்றல் மாதிரிகள், மற்றும் Raspberry Pi மற்றும் NVIDIA Jetson இல் edge பயன்பாடு.',
-    'about.p2':'பொறியியலுக்கு வெளியே, ஐந்து ஆண்டுகளுக்கும் மேலாக <strong>சாரணத் தலைமையில்</strong> ஈடுபட்டுள்ளேன் — இந்துஸ்தான் ஏரோநாட்டிக்ஸ் லிமிடெட்டில் பயிற்சி பெற்ற Air Scout Master ஆகவும், சிங்கப்பூரில் நடந்த சர்வதேச ஜம்போரியில் இந்தியாவைப் பிரதிநிதித்துவப்படுத்திய குழுத் தலைவராகவும். அந்தக் கள அனுபவம் நான் திட்டக் குழுக்களை வழிநடத்தும் விதத்தையும் வடிவமைக்கிறது.',
-    'about.p3':'சாதனை படைத்த <strong>ஃபெம்டோ செயற்கைக்கோள்</strong>, GPS இணைந்த பாதுகாப்பு அணிகலன் ஆகியவற்றையும் உருவாக்கியுள்ளேன். தற்போது கணினிப் பார்வை மற்றும் பயன்பாட்டு ரோபாட்டிக்ஸ் துறையில் ஃப்ரீலான்ஸ் பணிகளுக்குத் தயாராக உள்ளேன்.',
-    'about.k1':'இடம்','about.v1':'கோயம்புத்தூர், இந்தியா',
-    'about.k2':'பட்டம்','about.v2':'B.Tech CS (AI & ரோபாட்டிக்ஸ்)',
-    'about.k3':'நிறுவனம்','about.v3':'VIT, சென்னை',
-    'about.k4':'கள பொறுப்பு','about.v4':'Air Scout Master, Scout Master',
-    'about.k5':'மொழிகள்','about.v5':'ஜப்பானியம் (N5/N4, பயின்று வருகிறேன்)',
-    'about.k6':'தயாராக உள்ளேன்','about.v6':'ஃப்ரீலான்ஸ் / CV & ரோபாட்டிக்ஸ்',
-    'edu1.t':'LKG – 1ஆம் வகுப்பு','edu1.d':'ஆரம்பக் கல்வி.',
-    'edu2.t':'2 – 5ஆம் வகுப்புகள்','edu2.d':'தொடக்கக் கல்வி.',
-    'edu3.t':'6 – 8ஆம் வகுப்புகள்','edu3.d':'செயல்பாடுகள்: பிராஸ் பேண்ட், ஏரோமாடலிங், ரோபாட்டிக்ஸ், கூடைப்பந்து, நீச்சல்.',
-    'edu4.t':'9 – 12ஆம் வகுப்புகள்','edu4.d':'மேல்நிலைக் கல்வி.',
-    'edu5.t':'B.Tech, கணினி அறிவியல் பொறியியல்','edu5.d':'செயற்கை நுண்ணறிவு மற்றும் ரோபாட்டிக்ஸ் சிறப்புப் பிரிவு.',
-    'edu6.t':'ஜப்பானிய மொழி, N5 / N4',
-    'edu6.p':'2025 – 2026 · இணையாக',
-    'exp1.t':'ரோபாட்டிக்ஸ் & ஆட்டோமேஷன் பயிற்சியாளர்','exp1.d':'தொலைநிலைச் செயல்பாடு மற்றும் கண்காணிப்புக்காக WhatsApp போட் இணைப்புடன் கூடிய IoT ரோபோ கை கட்டுப்பாட்டு அமைப்பை உருவாக்கினேன். திறன்கள்: ரோபோ நிரலாக்கம், R&D.',
-    'exp2.t':'ஆராய்ச்சி மற்றும் மேம்பாட்டுப் பொறியாளர் — தலைவர், ரோபாட்டிக்ஸ் மற்றும் AI குழு','exp2.d':'ட்ரோன் அமைப்புகள் R&D (உந்துவிசை, சென்சார் ஒருங்கிணைப்பு, SLAM/LiDAR வழிசெலுத்தல்), edge சாதனங்களில் ஆழ்ந்த கற்றல், மற்றும் Guardian of Flora திட்டத்திற்கான காப்புரிமை வரைவு ஆகியவற்றை வழிநடத்துகிறேன். Python, CV மற்றும் ட்ரோன் பறப்பியல் குறித்து பயிற்சியாளர் குழுவுக்கு வழிகாட்டுகிறேன்.',
-    'exp3.t':'டெவலப்பர்','exp3.d':'Q DoTZ பயிற்சியுடன் இணையான மேம்பாட்டுப் பணி.',
-    'exp3.p':'செப் 2025 – ஜூன் 2026 · இணையாக',
-    'scout.g1':'பாரத் சாரணர் மற்றும் சாரணியர் — 5+ ஆண்டுகள்',
-    'scout.g2':'மாதிரி ஐக்கிய நாடுகள் சபை & விவாதம்',
-    'sc1.t':'Air Scout Master','sc1.d':'HAL மற்றும் பாரத் சாரணர் இயக்கம் (கர்நாடகா) இணைந்து நடத்திய 7 நாள் பயிற்சி — இந்திய விமானப் படை மற்றும் Air Scouting அடிப்படைகள். திறன்கள்: விமானவியல், pioneering.',
-    'sc1.p':'நவ 2023 – தற்போது வரை',
-    'sc2.t':'Scout Master','sc2.d':'நேரடி சாரணத் தலைமைப் பொறுப்பு.',
-    'sc2.p':'டிச 2023 – தற்போது வரை',
-    'sc3.t':'குழுத் தலைவர், சர்வதேச ஜம்போரி','sc3.d':'ஜம்போரியில் இந்தியாவைப் பிரதிநிதித்துவப்படுத்தி, சர்வதேச சாரணக் குழுக்களுடன் இணைந்து உலகளாவிய சகோதரத்துவம், தலைமை மற்றும் குழுப்பணித் திறன்களை வளர்த்தேன்.',
-    'sc4.t':'ரோவர்','sc4.d':'சாகசம், சேவை மற்றும் தனிப்பட்ட வளர்ச்சியை மையமாகக் கொண்ட இளைஞர்களுக்கான மேம்பட்ட சாரணத் திட்டம். திறன்கள்: தலைமை, வெளிப்புற சாகசங்கள்.',
-    'sc5.t':'ராஜ்யபுரஸ்கார் விருது','sc5.d':'தமிழ்நாடு ஆளுநர் திரு. பன்வாரிலால் புரோஹித் அவர்களால் வழங்கப்பட்டது. திறன்கள்: உயிர்வாழும் திறன், தலைமை வளர்ச்சி.',
-    'sc6.t':'பிரதிநிதி மற்றும் உறுப்பினர்','sc6.d':'மாதிரி ஐ.நா. சபை பாணி உருவகப்படுத்துதல்கள் மூலம் பொதுப் பேச்சு மற்றும் விவாதப் பயிற்சி.',
-    'sc7.t':'பிரதிநிதி, JENESYS SAARC பரிமாற்றம்','sc7.d':'ஜப்பான் அரசால் நிதியளிக்கப்பட்ட இளைஞர் பரிமாற்றத் திட்டம் — ஜப்பான் மற்றும் SAARC நாடுகளுக்கிடையேயான புரிதலை வளர்க்கிறது.',
-    'sc8.t':'பிரதிநிதி, பல மாதிரி ஐ.நா. மாநாடுகள்','sc8.d':'மூன்று தனித்தனி மாதிரி ஐ.நா. மாநாடுகளில் ஒதுக்கப்பட்ட நாடுகளைப் பிரதிநிதித்துவப்படுத்தி பேச்சுவார்த்தை மற்றும் விவாதத்தில் பங்கேற்றேன்.',
-    'sk1.t':'கணினிப் பார்வை','sk1.d':'YOLO தொடர் (v8–v11)<br>டிஜிட்டல் பட செயலாக்கம்<br>முக அடையாளம்',
-    'sk2.t':'ஆழ்ந்த கற்றல்','sk2.d':'CNN · FFBNN<br>பல-லேபிள் அம்ச பிரித்தெடுப்பு<br>TinyML',
-    'sk3.t':'ட்ரோன்கள் & வழிசெலுத்தல்','sk3.d':'ArduPilot · PX4 · MAVLink<br>SLAM · LiDAR வழிசெலுத்தல்<br>ROS / ROS2',
-    'sk4.t':'உட்பொதிப்பு & edge','sk4.d':'Raspberry Pi · NVIDIA Jetson<br>Arduino · ESP32<br>IoT ஒருங்கிணைப்பு',
-    'sk5.t':'மொழிகள் & கருவிகள்','sk5.d':'Python<br>OpenCV · PyTorch<br>QGIS',
-    'sk6.t':'தலைமைத்துவம்','sk6.d':'கள & குழுத் தலைமை (சாரணியம்)<br>வழிகாட்டல் & பாடத்திட்ட வடிவமைப்பு<br>பொதுப் பேச்சு & பேச்சுவார்த்தை (MUN)',
-    'pj1':'அடர்ந்த இந்தியக் காடுகளை ஆராய்ந்து வழிசெலுத்தும் தன்னாட்சி கட்டமைப்பு. முன்மாதிரி உருவாக்கம், காப்புரிமை வரைவு மற்றும் R&D இல் பங்களிப்பு.',
-    'pj2':'Raspberry Pi 5 இல் நிகழ்நேர PPE கண்காணிப்பு. இதன் அடிப்படைக் குழாய் கீழுள்ள இரண்டு பயன்பாடுகளிலும் மீண்டும் பயன்படுத்தப்பட்டது.',
-    'pj3':'குறைந்த சுற்றுச்சூழல் தாக்கம் மற்றும் குறைந்த செலவில் பார்வை வழிகாட்டும் களை கண்டறிதல் மற்றும் அகற்றும் அமைப்பு.',
-    'pj4':'PPE அமைப்பின் அதே YOLO கண்டறிதல் மையத்தை இயக்கும், தள ரோந்துக்கான தரை ரோபோ.',
-    'pj5':'PPE கண்டறிதல் குழாயின் வான்வழிப் பயன்பாடு — நிகழ்நேர விதிமீறல் எச்சரிக்கைகளை வழங்குகிறது.',
-    'pj6':'பல-லேபிள் அம்ச பிரித்தெடுப்பு மற்றும் FFBNN பயன்படுத்தும் தானியங்கி பரிசோதனை மாதிரி.',
-    'pj7':'மறைமுகத் தூண்டுதல் வரிசையில் நிகழ்நேர இருப்பிடத்துடன் SOS எச்சரிக்கைகளை அனுப்பும் GPS/GSM அணிகலன்.',
-    'pj8':'AI குரல் கட்டுப்பாடு, முக அடையாளம் மற்றும் ஸ்மார்ட் ஹோம் ஒருங்கிணைப்புடன் கூடிய ஊடாடும் கண்ணாடி.',
-    'pj9':'தொலைநிலைச் செயல்பாட்டுக்காக WhatsApp போட் இணைப்புடன் கூடிய IoT ரோபோ கை கட்டுப்பாட்டு அமைப்பு.',
-    'pj10':'துல்லியமான சர்வோ கட்டுப்பாடு மற்றும் தனிப்பயன் இயக்க முறைகளுடன் கூடிய Arduino ரோபோ கை.',
-    'pj11':'வளிமண்டலக் கூறுகள் மற்றும் விதைகள்/பொருட்கள் மீதான தாக்கங்களை ஆய்வு செய்ய பலூன் மூலம் ஏவப்பட்ட 14–50 கிராம் செயற்கைக்கோள்.',
-    'ct.title':'சந்திப்போம்!','ct.l1':'பேசலாம்.','ct.l2':'உங்கள் திட்டத்தைப் பற்றிச் சொல்லுங்கள்.','ct.l3':'நாம் இணைந்து நிறையச் செய்யலாம் 🤟',
-    'ct.k1':'மின்னஞ்சல் அனுப்ப','ct.k2':'என் குரலைக் கேட்க','ct.k3':'இருப்பிடம்',
-    'ct.v3':'கோயம்புத்தூர், தமிழ்நாடு, இந்தியா',
-    'ct.formtitle':'எனக்கு ஒரு செய்தி அனுப்புங்கள் 🚀',
-    'ct.fname':'உங்கள் பெயர் என்ன?','ct.femail':'உங்கள் மின்னஞ்சல் என்ன?','ct.fmsg':'உங்கள் செய்தி...',
-    'ct.phname':'அஷ்வந்த் கண்ணன்','ct.phemail':'you@example.com','ct.phmsg':'உங்கள் திட்டத்தைப் பற்றிச் சொல்லுங்கள்',
-    'ct.send':'செய்தி அனுப்பு'
-  },
-
-  ja: {
-    'nav.about':'私について','nav.education':'学歴','nav.experience':'経歴',
-    'nav.scouting':'スカウト活動','nav.skills':'スキル','nav.projects':'プロジェクト','nav.hello':'お問い合わせ',
-    'hero.catch':'考える機械を、つくる。',
-    'hero.role':'ロボティクス & AI エンジニア',
-    'hero.sub':'私は根っからの「つくる人」です。好奇心が強く、手を動かすことを厭わず、マニュアルのない課題に惹かれます。仕組みを根本から理解すること、分からないことを素早く学ぶこと、そしてチームを巻き込んで前に進むことを大切にしています。',
-    
-    'misc.scroll':'スクロール','misc.scrollcap':'スクロール','misc.topspeed':'最高速度','misc.redline':'レッドライン',
-    'sec.about':'私について','sec.education':'学歴','sec.experience':'経歴',
-    'sec.scouting':'スカウト活動とリーダーシップ','sec.skills':'スキル','sec.projects':'プロジェクト','sec.contact':'お問い合わせ',
-    'about.p1':'私は<strong>自律ナビゲーション、コンピュータビジョン、組込みAIシステム</strong>に取り組んでいます。森林を探査する地上ロボットからPPEを検出するドローンまで、機構やセンサーの構成、SLAM、深層学習モデル、Raspberry PiやNVIDIA Jetsonへのエッジ実装まで、開発全工程の実務経験があります。',
-    'about.p2':'エンジニアリング以外では、5年以上にわたり<strong>スカウト活動のリーダー</strong>を務めてきました。Hindustan Aeronautics Limitedで訓練を受けたAir Scout Masterとして、またシンガポールでの国際ジャンボリーでインド代表団のリーダーとして活動しました。この現場でのリーダー経験は、プロジェクトチームの運営にも活きています。',
-    'about.p3':'記録を樹立した<strong>フェムト衛星</strong>やGPS搭載の安全ウェアラブルも開発しました。現在、コンピュータビジョンと応用ロボティクス分野のフリーランス案件を受け付けています。',
-    'about.k1':'拠点','about.v1':'コインバトール、インド',
-    'about.k2':'学位','about.v2':'B.Tech 情報工学（AI・ロボティクス）',
-    'about.k3':'大学','about.v3':'VIT、チェンナイ',
-    'about.k4':'現場での役割','about.v4':'Air Scout Master / Scout Master',
-    'about.k5':'語学','about.v5':'日本語（N5/N4、学習中）',
-    'about.k6':'対応可能','about.v6':'フリーランス / CV・ロボティクス',
-    'edu1.t':'幼稚園 – 1年生','edu1.d':'初等教育の開始。',
-    'edu2.t':'2 – 5年生','edu2.d':'初等教育。',
-    'edu3.t':'6 – 8年生','edu3.d':'課外活動：ブラスバンド、模型航空、ロボティクス、バスケットボール、水泳。',
-    'edu4.t':'9 – 12年生','edu4.d':'中等・高等学校教育。',
-    'edu5.t':'B.Tech 情報工学','edu5.d':'人工知能およびロボティクス専攻。',
-    'edu6.t':'日本語 N5 / N4',
-    'edu6.p':'2025 – 2026 · 並行',
-    'exp1.t':'ロボティクス・オートメーション インターン','exp1.d':'遠隔操作とフィードバック監視のため、WhatsAppボット連携を備えたIoTロボットアーム制御システムを開発。スキル：ロボットプログラミング、R&D。',
-    'exp2.t':'研究開発エンジニア — ロボティクス・AIチーム リード','exp2.d':'ドローンシステムのR&D（推進、センサー統合、SLAM/LiDARナビゲーション）、エッジデバイス上の深層学習、Guardian of Flora自律森林探査プロジェクトの特許出願を主導。Python、CV、ドローン飛行力学についてインターンチームを指導。',
-    'exp3.t':'デベロッパー','exp3.d':'Q DoTZでのインターンと並行した開発業務。',
-    'exp3.p':'2025年9月 – 2026年6月 · 並行',
-    'scout.g1':'バーラト・スカウト＆ガイド — 5年以上',
-    'scout.g2':'模擬国連とディベート',
-    'sc1.t':'Air Scout Master','sc1.d':'HALとバーラト・スカウト＆ガイド（カルナータカ州）による7日間のプログラム。インド空軍とAir Scoutingの基礎をリーダー向けに学習。スキル：航空、パイオニアリング。',
-    'sc1.p':'2023年11月 – 現在',
-    'sc2.t':'Scout Master','sc2.d':'現地でのスカウト指導者としての役割。',
-    'sc2.p':'2023年12月 – 現在',
-    'sc3.t':'派遣団リーダー、国際ジャンボリー','sc3.d':'ジャンボリーでインドを代表し、各国のスカウト代表団と共に国際的な友好を深め、リーダーシップとチームワークを強化。',
-    'sc4.t':'ローバー','sc4.d':'冒険・奉仕・自己成長を重視した青年向けの上級スカウトプログラム。スキル：リーダーシップ、野外活動。',
-    'sc5.t':'ラージヤプラスカール章','sc5.d':'タミル・ナードゥ州知事 バンワリラール・プロヒット氏より授与。スキル：サバイバル技術、リーダーシップ育成。',
-    'sc6.t':'代表兼メンバー','sc6.d':'模擬国連形式のシミュレーションを通じたパブリックスピーキングとディベートの実践。',
-    'sc7.t':'代表、JENESYS SAARC交流','sc7.d':'日本政府が支援する青少年交流プログラム。日本とSAARC加盟国の相互理解を促進。',
-    'sc8.t':'代表、複数の模擬国連会議','sc8.d':'3つの模擬国連会議で割り当てられた国を代表し、交渉と討論に参加。',
-    'sk1.t':'コンピュータビジョン','sk1.d':'YOLOシリーズ（v8–v11）<br>デジタル画像処理<br>顔認識',
-    'sk2.t':'深層学習','sk2.d':'CNN · FFBNN<br>マルチラベル特徴抽出<br>TinyML',
-    'sk3.t':'ドローンと航法','sk3.d':'ArduPilot · PX4 · MAVLink<br>SLAM · LiDAR航法<br>ROS / ROS2',
-    'sk4.t':'組込みとエッジ','sk4.d':'Raspberry Pi · NVIDIA Jetson<br>Arduino · ESP32<br>IoT連携',
-    'sk5.t':'言語とツール','sk5.d':'Python<br>OpenCV · PyTorch<br>QGIS',
-    'sk6.t':'リーダーシップ','sk6.d':'現場・チーム運営（スカウト）<br>指導とカリキュラム設計<br>スピーチと交渉（模擬国連）',
-    'pj1':'インドの密林を探査・航行する自律フレームワーク。試作、特許出願、R&Dに貢献。',
-    'pj2':'Raspberry Pi 5上でのリアルタイムPPE監視。中核パイプラインは以下の2つの展開でも再利用。',
-    'pj3':'環境負荷を抑え低コストを実現した、視覚誘導による雑草検出・除去システム。',
-    'pj4':'PPEシステムと同じYOLO検出コアで動作する、現場巡回用の地上ロボット。',
-    'pj5':'PPE検出パイプラインの空中展開。違反をリアルタイムで通知。',
-    'pj6':'マルチラベル特徴抽出とFFBNNを用いた自動スクリーニングモデル。',
-    'pj7':'目立たない操作でリアルタイム位置情報付きSOSを送信するGPS/GSMウェアラブル。',
-    'pj8':'AI音声操作、顔認識、スマートホーム連携を備えたインタラクティブミラー。',
-    'pj9':'遠隔操作のためWhatsAppボットを連携したIoTロボットアーム制御システム。',
-    'pj10':'精密なサーボ制御とカスタマイズ可能な動作パターンを備えたArduinoロボットアーム。',
-    'pj11':'大気成分と種子・材料への影響を調べるため気球で打ち上げた14〜50gの衛星。',
-    'ct.title':'お会いしましょう！','ct.l1':'話しましょう。','ct.l2':'プロジェクトについて聞かせてください。','ct.l3':'一緒にできることはたくさんあります 🤟',
-    'ct.k1':'メールをお送りの方は','ct.k2':'声で話したい方は','ct.k3':'拠点',
-    'ct.v3':'コインバトール、タミル・ナードゥ州、インド',
-    'ct.formtitle':'メッセージを送る 🚀',
-    'ct.fname':'お名前は？','ct.femail':'メールアドレスは？','ct.fmsg':'メッセージ...',
-    'ct.phname':'山田 太郎','ct.phemail':'you@example.com','ct.phmsg':'プロジェクトについて教えてください',
-    'ct.send':'送信する'
-  },
-
-  de: {
-    'nav.about':'Über mich','nav.education':'Ausbildung','nav.experience':'Erfahrung',
-    'nav.scouting':'Pfadfinder','nav.skills':'Fähigkeiten','nav.projects':'Projekte','nav.hello':'Kontakt',
-    'hero.catch':'Vom Funken zur Intelligenz.',
-    'hero.role':'Robotik- & KI-Ingenieur',
-    'hero.sub':'Ich bin von Grund auf ein Macher — neugierig, praxisnah und angezogen von Problemen, die keine Anleitung mitbringen. Ich verstehe Dinge gern von Grund auf, lerne schnell, wenn ich etwas noch nicht kann, und nehme das Team dabei mit.',
-    
-    'misc.scroll':'Scrollen','misc.scrollcap':'SCROLLEN','misc.topspeed':'Höchstgeschwindigkeit','misc.redline':'Drehzahlgrenze',
-    'sec.about':'Über mich','sec.education':'Ausbildung','sec.experience':'Erfahrung',
-    'sec.scouting':'Pfadfinder & Führung im Feld','sec.skills':'Fähigkeiten','sec.projects':'Projekte','sec.contact':'Kontakt',
-    'about.p1':'Ich arbeite an <strong>autonomer Navigation, Computer Vision und eingebetteten KI-Systemen</strong> — von waldkundlichen Bodenrobotern bis zu Drohnen zur PSA-Erkennung — mit praktischer Erfahrung über den gesamten Aufbau hinweg: Mechanik- und Sensorkonfiguration, SLAM, Deep-Learning-Modelle und Edge-Deployment auf Raspberry Pi und NVIDIA Jetson.',
-    'about.p2':'Außerhalb der Technik war ich über fünf Jahre in der <strong>Pfadfinderführung</strong> aktiv — als Air Scout Master, ausgebildet bei Hindustan Aeronautics Limited, und als Kontingentleiter, der Indien bei einem internationalen Jamboree in Singapur vertrat. Diese Führungserfahrung im Feld prägt auch, wie ich Projektteams leite.',
-    'about.p3':'Außerdem habe ich einen rekordverdächtigen <strong>Femto-Satelliten</strong> und ein GPS-fähiges Sicherheits-Wearable gebaut. Derzeit bin ich offen für freiberufliche Arbeit in Computer Vision und angewandter Robotik.',
-    'about.k1':'Standort','about.v1':'Coimbatore, Indien',
-    'about.k2':'Abschluss','about.v2':'B.Tech Informatik (KI & Robotik)',
-    'about.k3':'Hochschule','about.v3':'VIT, Chennai',
-    'about.k4':'Rolle im Feld','about.v4':'Air Scout Master, Scout Master',
-    'about.k5':'Sprachen','about.v5':'Japanisch (N5/N4, laufend)',
-    'about.k6':'Offen für','about.v6':'Freelance / CV & Robotik',
-    'edu1.t':'Vorschule – 1. Klasse','edu1.d':'Frühe Schulzeit.',
-    'edu2.t':'2. – 5. Klasse','edu2.d':'Grundschule.',
-    'edu3.t':'6. – 8. Klasse','edu3.d':'Aktivitäten: Blasorchester, Flugmodellbau, Robotik, Basketball, Schwimmen.',
-    'edu4.t':'9. – 12. Klasse','edu4.d':'Sekundarstufe und Oberstufe.',
-    'edu5.t':'B.Tech, Informatik','edu5.d':'Schwerpunkt Künstliche Intelligenz und Robotik.',
-    'edu6.t':'Japanisch, N5 / N4',
-    'edu6.p':'2025 – 2026 · PARALLEL',
-    'exp1.t':'Praktikant Robotik & Automatisierung','exp1.d':'Entwicklung eines IoT-fähigen Roboterarm-Steuerungssystems mit WhatsApp-Bot-Anbindung für Fernbedienung und Rückmeldung. Kenntnisse: Roboterprogrammierung, F&E.',
-    'exp2.t':'Forschungs- und Entwicklungsingenieur — Leiter, Robotik- und KI-Team','exp2.d':'Leitung der Drohnen-F&E (Antrieb, Sensorintegration, SLAM/LiDAR-Navigation), Deep Learning auf Edge-Geräten und Patentausarbeitung für das autonome Waldforschungsprojekt Guardian of Flora. Betreuung eines Praktikantenteams in Python, CV und Flugdynamik.',
-    'exp3.t':'Entwickler','exp3.d':'Entwicklungstätigkeit parallel zum Praktikum bei Q DoTZ.',
-    'exp3.p':'SEP 2025 – JUN 2026 · PARALLEL',
-    'scout.g1':'Bharat Scouts and Guides — über 5 Jahre',
-    'scout.g2':'Model United Nations & Debatte',
-    'sc1.t':'Air Scout Master','sc1.d':'Siebentägiges Programm von HAL mit den Bharat Scouts and Guides, Karnataka, zu den Grundlagen der indischen Luftwaffe und des Air Scouting für Führungskräfte. Kenntnisse: Luftfahrt, Pioniertechnik.',
-    'sc1.p':'NOV 2023 – HEUTE',
-    'sc2.t':'Scout Master','sc2.d':'Führungsrolle als Pfadfinderleiter vor Ort.',
-    'sc2.p':'DEZ 2023 – HEUTE',
-    'sc3.t':'Kontingentleiter, Internationales Jamboree','sc3.d':'Vertretung Indiens beim Jamboree; Förderung internationaler Verbundenheit und Stärkung von Führung und Teamarbeit gemeinsam mit Delegationen aus aller Welt.',
-    'sc4.t':'Rover','sc4.d':'Fortgeschrittenes Pfadfinderprogramm für junge Erwachsene mit Fokus auf Abenteuer, Dienst und persönliche Entwicklung. Kenntnisse: Führung, Outdoor-Abenteuer.',
-    'sc5.t':'Rajyapuraskar-Auszeichnung','sc5.d':'Verliehen vom Gouverneur von Tamil Nadu, Thiru Banwarilal Purohit. Kenntnisse: Überlebenstechniken, Führungsentwicklung.',
-    'sc6.t':'Delegierter und Mitglied','sc6.d':'Rhetorik- und Debattentraining durch Simulationen im Stil der Model United Nations.',
-    'sc7.t':'Delegierter, JENESYS-SAARC-Austausch','sc7.d':'Von der japanischen Regierung gefördertes Jugendaustauschprogramm zur Förderung des Verständnisses zwischen Japan und den SAARC-Staaten.',
-    'sc8.t':'Delegierter, mehrere Model-UN-Konferenzen','sc8.d':'Vertretung zugewiesener Länder in Verhandlung und Debatte bei drei verschiedenen Model-United-Nations-Konferenzen.',
-    'sk1.t':'Computer Vision','sk1.d':'YOLO-Familie (v8–v11)<br>Digitale Bildverarbeitung<br>Gesichtserkennung',
-    'sk2.t':'Deep Learning','sk2.d':'CNNs · FFBNN<br>Multi-Label-Merkmalsextraktion<br>TinyML',
-    'sk3.t':'Drohnen & Navigation','sk3.d':'ArduPilot · PX4 · MAVLink<br>SLAM · LiDAR-Navigation<br>ROS / ROS2',
-    'sk4.t':'Embedded & Edge','sk4.d':'Raspberry Pi · NVIDIA Jetson<br>Arduino · ESP32<br>IoT-Integration',
-    'sk5.t':'Sprachen & Werkzeuge','sk5.d':'Python<br>OpenCV · PyTorch<br>QGIS',
-    'sk6.t':'Führung','sk6.d':'Feld- und Teamführung (Pfadfinder)<br>Mentoring & Lehrplangestaltung<br>Rhetorik & Verhandlung (MUN)',
-    'pj1':'Autonomes Framework zur Erkundung und Navigation dichter indischer Wälder. Mitwirkung an Prototyping, Patentausarbeitung und F&E.',
-    'pj2':'Echtzeit-PSA-Überwachung auf dem Raspberry Pi 5. Die Kernpipeline wurde in zwei weiteren Anwendungen wiederverwendet.',
-    'pj3':'Bildgeführtes System zur Unkrauterkennung und -beseitigung mit minimaler Umweltbelastung und geringen Kosten.',
-    'pj4':'Bodenroboter für Baustellenrundgänge, der denselben YOLO-Erkennungskern nutzt wie das PSA-System.',
-    'pj5':'Luftgestützter Einsatz der PSA-Erkennungspipeline mit Echtzeit-Warnungen bei Verstößen.',
-    'pj6':'Automatisiertes Screening-Modell mit Multi-Label-Merkmalsextraktion und einem FFBNN.',
-    'pj7':'GPS/GSM-Wearable, das per unauffälliger Tastenfolge SOS-Meldungen mit Echtzeitposition sendet.',
-    'pj8':'Interaktiver Spiegel mit KI-Sprachsteuerung, Gesichtserkennung und Smart-Home-Anbindung.',
-    'pj9':'IoT-fähiges Roboterarm-Steuerungssystem mit WhatsApp-Bot-Anbindung für die Fernbedienung.',
-    'pj10':'Arduino-gesteuerter Roboterarm mit präziser Servosteuerung und anpassbaren Bewegungsmustern.',
-    'pj11':'14–50 g schwerer Satellit, per Ballon gestartet, zur Untersuchung von Atmosphärenbestandteilen und deren Wirkung auf Saatgut und Materialien.',
-    'ct.title':'Lass uns treffen!','ct.l1':'Lass uns reden.','ct.l2':'Erzähl mir von deinem Projekt.','ct.l3':'Gemeinsam können wir viel bewegen 🤟',
-    'ct.k1':'Wenn du mir schreiben möchtest','ct.k2':'Wenn du meine Stimme hören möchtest','ct.k3':'Ansässig in',
-    'ct.v3':'Coimbatore, Tamil Nadu, Indien',
-    'ct.formtitle':'Schreib mir eine Nachricht 🚀',
-    'ct.fname':'Wie heißt du?','ct.femail':'Wie lautet deine E-Mail?','ct.fmsg':'Deine Nachricht...',
-    'ct.phname':'Max Mustermann','ct.phemail':'du@beispiel.de','ct.phmsg':'Erzähl mir von deinem Projekt',
-    'ct.send':'Nachricht senden'
-  }
-};
-
-(function(){
-  var sel = document.getElementById('langselect');
-  var nodes = document.querySelectorAll('[data-i18n]');
-  var phNodes = document.querySelectorAll('[data-i18n-ph]');
-
-  /* snapshot the English markup so switching back is lossless */
-  nodes.forEach(function(el){ I18N.en[el.getAttribute('data-i18n')] = el.innerHTML; });
-  phNodes.forEach(function(el){ I18N.en[el.getAttribute('data-i18n-ph')] = el.getAttribute('placeholder'); });
-
-  function apply(lang){
-    var dict = I18N[lang] || I18N.en;
-    nodes.forEach(function(el){
-      var v = dict[el.getAttribute('data-i18n')];
-      if(v !== undefined) el.innerHTML = v;
-    });
-    phNodes.forEach(function(el){
-      var v = dict[el.getAttribute('data-i18n-ph')];
-      if(v !== undefined) el.setAttribute('placeholder', v);
-    });
-    document.documentElement.setAttribute('lang', lang);
-    try{ localStorage.setItem('ak-lang', lang); }catch(e){}
-    if(window.ScrollTrigger) ScrollTrigger.refresh();
-  }
-
-  var saved;
-  try{ saved = localStorage.getItem('ak-lang'); }catch(e){}
-  if(!saved){
-    var nav = (navigator.language || 'en').slice(0,2).toLowerCase();
-    saved = I18N[nav] ? nav : 'en';
-  }
-  sel.value = saved;
-  if(saved !== 'en') apply(saved); else document.documentElement.setAttribute('lang','en');
-
-  sel.addEventListener('change', function(){ apply(sel.value); });
-})();
-
+}
 </script>
-
 </body>
 </html>
